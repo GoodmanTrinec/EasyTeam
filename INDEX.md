@@ -3,6 +3,8 @@
 EasyTeam je **markdown prompt-pack pro ChatGPT Pro**, ne aplikace.
 Cílem je tvorba písní pro Suno pomocí multi-agentního workflow s minimem psaní.
 
+Anglická lokalizace: [en/README.md](en/README.md).
+
 ## Struktura
 
 | Cesta | Obsah |

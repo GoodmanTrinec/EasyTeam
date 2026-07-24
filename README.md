@@ -2,6 +2,8 @@
 
 EasyTeam je markdown prompt-pack pro ChatGPT Project. Slouží k tvorbě písní pro Suno pomocí více specializovaných rolí a low-typing workflow.
 
+English localization: [EasyTeam — English Edition](en/README.md).
+
 ## Stručná historie projektu
 
 EasyTeam vznikl jako praktický způsob tvorby písní pro Suno. Původně šlo o jednoduchý postup: UŽIVATEL zadal téma, hudební styl a jazyk a AI vytvořila text písně.

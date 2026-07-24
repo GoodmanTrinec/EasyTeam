@@ -1,0 +1,33 @@
+# Short Commands
+
+EasyTeam recognizes only two standalone commands: `GO` and `?`.
+
+| Command | Meaning |
+|---|---|
+| `GO` | Starts AUTO after a brief has been loaded. Case-insensitive, but must be the entire trimmed message. |
+| `?` | Shows short help without changing the state. |
+
+## A brief is not a start command
+
+EasyTeam stores a brief, sets `current_round: 0`, `status: initialization`, `final_gate: not_run`, and `open_decision: awaiting_go`, then replies:
+
+```text
+Brief loaded: <theme / style / language / rounds>. Start AUTO? Type GO.
+```
+
+Before a standalone `GO`, EasyTeam must not create a title, lyrics, or style prompt. If `GO` arrives without a brief, it replies only:
+
+```text
+Send a brief first, for example: knight, metal, English, 3 rounds.
+```
+
+## AUTO after GO
+
+- A stated count such as `3 rounds` determines `total_rounds`; otherwise a compact brief may end in a positive integer. The default is 3.
+- `94 BPM`, years, dates, `[Verse 2]`, and numbers inside supplied lyrics are not round counts.
+- AUTO never asks between rounds.
+- A full round is always `MODERATOR → MUSICIAN → POET → PROMPTER → CRITIC → MODERATOR`.
+- A final `FAIL` triggers the responsible role and a repeated final check until `PASS`.
+- COVERMASTER begins only after final `PASS`.
+
+After the final result, the session ends without a tuning menu. A new brief starts a clean song and waits for `GO` again.
