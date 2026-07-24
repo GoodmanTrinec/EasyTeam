@@ -265,3 +265,15 @@ Wariant `GO` został opublikowany na `main`, wstawiony do Project Instructions i
 - Główny prompt po zmianie ma 6967 znaków, przeszedł kontrolę BOM i został zsynchronizowany z Project Instructions `Suno EasyTeam`.
 - Po poprawkach Suno przyjęło utwór, a słuchacz rozpoznał klimat kojarzony z Wu-Tang mimo braku tej nazwy w finalnych polach. Końcowy wynik Testu 3: **PASS**.
 - Pełne automatyczne potwierdzenie, że nowe bramki zadziałają już przy pierwszym eksporcie, pozostaje zadaniem kolejnego testu regresyjnego.
+
+## 2026-07-24 — EasyTeam v1.1: stabilna ocena po testach
+
+### Status
+
+Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptance` pozostaje opublikowane jako pełne wydanie, nie jako draft ani prerelease.
+
+### Ocena UŻYTKOWNIKA
+
+- Po przeprowadzonych testach UŻYTKOWNIK ocenił EasyTeam na **celujący**.
+- Nie dodano kolejnych funkcji do głównego workflow; utrzymano prosty przebieg `brief → GO → AUTO → final PASS → Suno`.
+- Tuning pozostaje świadomie poza zakresem v1.1 i będzie osobnym projektem.
