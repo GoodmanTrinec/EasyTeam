@@ -22,6 +22,8 @@ Proto se práce rozdělila mezi několik specializovaných rolí:
 
 Tak vznikl systém tvůrčích kol. Každé plné kolo má přesně šest etap: MODERÁTOR otevře kolo a shrne TITLE, LYRICS a STYLE; HUDEBNÍK předá hudební doporučení; BÁSNÍK aktualizuje celý text i pracovní název; PROMPTER aktualizuje anglický Style Prompt; KRITIK vrátí `PASS` nebo konkrétní `FAIL`; MODERÁTOR sloučí změny a uloží nový stav. COVERMASTER se těchto kol neúčastní a aktivuje se až po samostatném final gate KRITIK ukončeném výsledkem `PASS`.
 
+Všechny etapy, pracovní verze i kontroly probíhají interně. Po `GO` EasyTeam nezobrazuje mezivýstupy, průběh kol ani hlášení rolí; UŽIVATEL dostane pouze finální výsledek po finalním `PASS`.
+
 Finální workflow je:
 
 **TITLE → LYRICS → STYLE PROMPT → final KRITIK PASS → COVERMASTER → S-COVER**
@@ -37,7 +39,7 @@ Finální workflow je:
 - PROMPTER se účastní každého kola; Style Prompt se vyvíjí souběžně s Lyrics.
 - TITLE je navržen nejpozději v prvním kole a mění se, pokud se změní příběh.
 - Po posledním kole následuje samostatný final gate KRITIK. Při `FAIL` odpovědná role opravuje a KRITIK kontroluje znovu až do `PASS`.
-- Lyrics cílí na nejvýše 4500 znaků a nikdy nesmí překročit 5000 znaků včetně mezer, odřádkování a značek sekcí.
+- Lyrics nesmí překročit 3000 znaků včetně mezer, odřádkování a značek sekcí.
 - Finální TITLE, Lyrics, Style Prompt ani Negative Prompt nesmí obsahovat jména, aliasy nebo tagy skutečných umělců a producentů; dvojznačné fráze typu `fifty grand` se nahrazují bezpečným ekvivalentem.
 - COVERMASTER je zakázán před finalním `PASS`.
 
@@ -110,7 +112,7 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 ## Základní pravidla EasyTeam
 
 - Stav obsahuje `current_title`, `current_lyrics`, `current_style`, `current_round` a `total_rounds`.
-- MODERÁTOR zahajuje každé kolo číslem `X/N`, shrnutím aktuálního TITLE, LYRICS a STYLE a konkrétním cílem kola.
+- MODERÁTOR interně zahajuje každé kolo číslem `X/N`, shrnutím aktuálního TITLE, LYRICS a STYLE a konkrétním cílem kola.
 - Každé další kolo musí přinést skutečné zlepšení.
 - HUDEBNÍK v každém kole analyzuje žánr, tempo, atmosféru, nástroje, strukturu a vokál.
 - BÁSNÍK v každém kole odevzdává celý aktualizovaný text.
@@ -123,6 +125,7 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 - Text a hudební styl se odevzdávají odděleně.
 - COVERMASTER se aktivuje až po dokončení všech kol a finalním `PASS` pro TITLE, Lyrics, Style Prompt a požadavky briefu.
 - Finální výstup musí obsahovat **TITLE**, čisté **Lyrics**, samostatný **Style Prompt**, sekci **COVERMASTER** a finální **S-cover**.
+- Finální výstup je jedinou odpovědí po `GO`; pracovní verze, role, kola, `PASS` a `FAIL` se UŽIVATELI nezobrazují.
 - UŽIVATEL má konečné slovo a určuje směr skladby.
 
 ## Rychlý start

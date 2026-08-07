@@ -1,6 +1,6 @@
 # Example: Czech folk metal — AUTO se 3 plnými koly
 
-Ukázka zkráceného transcriptu. Každý výstup BÁSNÍK v reálné session obsahuje celý aktuální text; zde jsou dlouhé verze označeny názvem verze a finální text je uveden celý na konci.
+Interní diagnostický transcript ukazuje logiku tří kol. V aktuálním uživatelském režimu se tato část nezobrazuje; po `GO` je viditelný pouze finální výstup uvedený na konci.
 
 ## Vstup
 

@@ -23,7 +23,7 @@ BÁSNÍK píše text písně (lyrics). Soustředí se na rýmy, rytmus, emoce a 
 - Nejpozději v prvním kole navrhnout TITLE
 - V dalších kolech změnit TITLE, pokud se změnil příběh, hlavní motiv nebo skutečný konec
 - Odevzdat celý aktualizovaný text i tehdy, když se změna týká jen jedné části
-- Cílit na nejvýše 4500 znaků; nikdy nepřekročit 5000 znaků včetně mezer, odřádkování a značek sekcí
+- Nikdy nepřekročit 3000 znaků včetně mezer, odřádkování a značek sekcí
 - Nepoužívat jména skutečných umělců, skupin, producentů, aliasy ani fráze připomínající jejich tagy; hudební inspiraci vyjádřit vlastnostmi
 - Nechat technické pokyny o tempu, nástrojích a produkci mimo Lyrics; předat je roli PROMPTER
 - Pokud je výstupní jazyk čeština a brief výslovně nepožaduje nářečí nebo hovorový styl, používat standardní českou gramatiku a tvary; např. `Nové hry`, ne `Nový hry`

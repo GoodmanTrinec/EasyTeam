@@ -129,3 +129,13 @@ Tento deník zaznamenává klíčová rozhodnutí o směřování EasyTeam proje
 **Důvody:** Live Test 3 vytvořil strukturálně správný anglický old-school hip-hop příběh, ale praktické vložení do Suno nejprve selhalo kvůli překročení 5000 znaků a podruhé kvůli frázi `fifty grand`, kterou Suno označilo jako producer tag. Původní final gate obě vady chybně schválil.
 
 **Dopad:** Překročení limitu vždy vrací práci BÁSNÍKOVI. Odkazy na konkrétní umělce se převádějí na hudební vlastnosti a rizikové výrazy se nahrazují bezpečným významovým ekvivalentem, např. `fifty grand` → `the payoff`. COVERMASTER zůstává zablokován až do opakovaného finalního `PASS`.
+
+---
+
+### 2026-08-07 — Limit 3000 znaků a pouze finální výstup
+
+**Rozhodnutí:** Absolutní limit celého bloku Lyrics je 3000 znaků včetně mezer, odřádkování a značek sekcí. Po `GO` probíhají všechna kola, opravy a kontroly interně; UŽIVATEL dostane jedinou odpověď až po finalním `PASS`.
+
+**Důvody:** Kratší Lyrics lépe odpovídají požadovanému exportu a skrytí pracovního průběhu udržuje low-typing workflow přehledné.
+
+**Dopad:** Mezivýstupy, názvy rolí, čísla kol a dílčí `PASS`/`FAIL` se nezobrazují. Finální odpověď zachovává sekce TITLE, LYRICS, STYLE PROMPT, COVERMASTER a S-COVER.

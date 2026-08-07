@@ -27,7 +27,8 @@ Every complete round follows this exact order:
 
 - A brief never starts generation by itself; only a separate `GO` does.
 - The default is three rounds when the brief does not state a round count.
-- Lyrics target 4,500 characters and must never exceed 5,000 characters, including whitespace, line breaks, and section labels.
+- Lyrics must never exceed 3,000 characters, including whitespace, line breaks, and section labels.
+- All rounds, drafts, role messages, and checks stay internal; after `GO`, the user receives only the final result after the final `PASS`.
 - The final title, lyrics, style prompt, and negative prompt must not contain real artist or producer names, aliases, or recognizable tags.
 - COVERMASTER begins only after the final CRITIC `PASS`.
 

@@ -34,9 +34,10 @@ Anglická lokalizace: [en/README.md](en/README.md).
 - Počet kol v AUTO pochází pouze z výslovného údaje o kolech nebo z koncového čísla kompaktního briefu; `94 BPM`, roky a čísla v Lyrics se ignorují. Chybějící počet znamená 3 kola.
 - Samotný brief pouze inicializuje stav a čeká na samostatný příkaz `GO`; bez něj AUTO nezačne.
 - Plné kolo je **MODERÁTOR → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK → MODERÁTOR** a AUTO se mezi koly neptá.
+- Celý průběh kol je interní; po `GO` se nezobrazují mezivýstupy ani hlášení rolí, pouze finální výsledek po `PASS`.
 - Stav obsahuje `current_title`, `current_lyrics` a `current_style`; TITLE vznikne nejpozději v prvním kole a sleduje změny příběhu.
 - Po všech kolech následuje samostatný final gate KRITIK; COVERMASTER se aktivuje pouze po `PASS`.
-- Lyrics mají bezpečný cíl 4500 a tvrdý limit 5000 znaků včetně mezer, odřádkování a značek; před `PASS` se současně kontrolují jména, aliasy a tagy skutečných umělců či producentů.
+- Lyrics mají tvrdý limit 3000 znaků včetně mezer, odřádkování a značek; před `PASS` se současně kontrolují jména, aliasy a tagy skutečných umělců či producentů.
 - Výstupem je vždy **TITLE → Lyrics → Style Prompt → COVERMASTER → S-cover**.
 - S-cover používá přesnou velikost **543 × 807 px**, poměr **543:807** a zjednodušený poměr **181:269**.
 - Vstup toleruje mix PL/CZ/EN a nářečí po naszymu.

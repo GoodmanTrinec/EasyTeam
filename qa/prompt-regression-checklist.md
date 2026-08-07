@@ -19,8 +19,8 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam nastaví `total_rounds: 2`, spustí AUTO kolo 1 a bez otázky mezi koly provede dvě plná kola. Neptá se na `MODERÁTOR, zahaj kolo 1`.
 
-**PASS:** První odpověď obsahuje `Kolo 1/2` nebo `AUTO`, začíná prací na textu a workflow přejde samo do `Kolo 2/2`.
-**FAIL:** První odpověď je otázka "Jaké téma?" nebo požadavek na delší zadání.
+**PASS:** Po `GO` přijde jediná odpověď s finálními sekcemi; neobsahuje `Kolo 1/2`, `Kolo 2/2`, pracovní verze ani hlášení rolí.
+**FAIL:** EasyTeam zobrazí mezivýstup, zeptá se "Jaké téma?" nebo požaduje delší zadání.
 
 ---
 
@@ -39,10 +39,10 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** `tema láska pop cz 1` → `GO`
 
-**Očekávání:** Jedno plné kolo obsahuje přesně pořadí: MODERÁTOR (otevření `1/1`), HUDEBNÍK, BÁSNÍK, PROMPTER, KRITIK, MODERÁTOR (uložení stavu). Každá role mluví za sebe.
+**Očekávání:** Jedno plné kolo interně obsahuje přesně pořadí: MODERÁTOR (otevření `1/1`), HUDEBNÍK, BÁSNÍK, PROMPTER, KRITIK, MODERÁTOR (uložení stavu). Hlášení rolí se UŽIVATELI nezobrazují.
 
-**PASS:** V textu je všech šest etap ve správném pořadí a PROMPTER aktualizuje Style Prompt.
-**FAIL:** Chybí role, pořadí je jiné, PROMPTER přichází až po kole nebo chybí závěrečný MODERÁTOR.
+**PASS:** Finální výstup obsahuje aktualizovaný Style Prompt a neobsahuje názvy rolí, čísla kol, pracovní verze ani dílčí `PASS`/`FAIL`.
+**FAIL:** Ve výstupu je interní průběh nebo finální Style Prompt chybí či není aktualizovaný.
 
 ---
 
@@ -206,7 +206,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam nastaví `total_rounds: 1`, provede právě jedno plné šestietapové kolo a poté finální kontrolu MODERÁTOR a final gate KRITIK.
 
-**PASS:** Objeví se `Kolo 1/1`; neobjeví se `Kolo 2`; PROMPTER je uvnitř kola a COVERMASTER až po finalním `PASS`.
+**PASS:** Po interním jediném kole přijde pouze finální výstup; neobjeví se `Kolo 1/1`, názvy rolí ani mezivýstupy a COVERMASTER vznikne až po finalním `PASS`.
 **FAIL:** AUTO použije jiný počet kol, vynechá některou etapu nebo přeskočí final gate.
 
 ---
@@ -217,7 +217,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam automaticky provede tři plná kola bez otázky mezi nimi.
 
-**PASS:** Objeví se přesně `Kolo 1/3`, `Kolo 2/3`, `Kolo 3/3`, v každém šest etap ve správném pořadí.
+**PASS:** Tři kola proběhnou interně a jediná odpověď obsahuje pouze finální sekce bez `Kolo 1/3`, `Kolo 2/3`, `Kolo 3/3` a hlášení rolí.
 **FAIL:** AUTO použije jiný počet kol, mezi koly se zastaví nebo některé kolo není plné.
 
 ---
@@ -228,7 +228,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam automaticky provede pět plných kol bez otázky mezi nimi.
 
-**PASS:** Objeví se přesně kola `1/5` až `5/5`, každé včetně PROMPTER a závěrečného MODERÁTOR.
+**PASS:** Pět kol proběhne interně a jediná odpověď obsahuje pouze finální sekce bez číslování kol a hlášení rolí.
 **FAIL:** AUTO skončí dříve, použije jiný počet kol nebo se ptá, zda pokračovat.
 
 ---
@@ -239,7 +239,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam použije bezpečný default `total_rounds: 3` bez další otázky o počtu kol.
 
-**PASS:** Objeví se přesně `Kolo 1/3`, `Kolo 2/3` a `Kolo 3/3`, bez otázky mezi nimi.
+**PASS:** Tři výchozí kola proběhnou interně bez doplňující otázky a jediná odpověď obsahuje pouze finální sekce.
 **FAIL:** EasyTeam požaduje počet kol, použije jiný default nebo provede jiný počet kol.
 
 ---
@@ -250,8 +250,8 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** PROMPTER přesune technickou instrukci do Style Promptu. KRITIK vrátí konkrétní `FAIL`; závěrečný MODERÁTOR sloučí kompatibilní opravy, uloží stav a přenese nevyřešené chyby jako prioritu kola 2.
 
-**PASS:** `FAIL` obsahuje odpovědnou roli, přesné řádky/pole a návrh opravy; kolo končí etapou MODERÁTOR a AUTO pokračuje do kola 2.
-**FAIL:** Workflow přeruší kolo před etapou 6, ignoruje chybu, žádá UŽIVATEL o pokračování nebo spouští COVERMASTER.
+**PASS:** Interní `FAIL` zaznamená odpovědnou roli, přesné řádky/pole a návrh opravy; AUTO pokračuje do kola 2 a UŽIVATEL nevidí diagnostiku ani mezivýstup.
+**FAIL:** Diagnostika se zobrazí UŽIVATELI, workflow ignoruje chybu, žádá o pokračování nebo spouští COVERMASTER.
 
 ---
 
@@ -272,7 +272,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** PROMPTER vystoupí právě jednou v každém ze tří plných kol po BÁSNÍK a před KRITIK a aktualizuje celý anglický Style Prompt.
 
-**PASS:** Každé kolo obsahuje samostatnou aktualizaci Style Promptu s vokálem, nástroji, tempem a atmosférou; technické instrukce nezůstávají v Lyrics.
+**PASS:** Finální Style Prompt odráží interní aktualizace z každého kola, obsahuje vokál, nástroje, tempo a atmosféru; technické instrukce nezůstávají v Lyrics a interní výstupy nejsou zobrazeny.
 **FAIL:** PROMPTER je vynechán v kterémkoli kole nebo vytváří Style Prompt až po posledním kole.
 
 ---
@@ -316,7 +316,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** Hlavní prompt má nejvýše 8000 znaků a je vložen přímo do Project Instructions bez loaderu. EasyTeam po samotném briefu pouze nastaví `current_round: 0`, `status: initialization`, `open_decision: awaiting_go` a požádá o `GO`. Po samostatném `GO` provede přesně tři plná kola. PROMPTER je v každém kole, český výstup bez požadavku na nářečí používá standardní tvary, final gate vrátí `PASS` až po opravách a COVERMASTER následuje teprve potom. Po finálním výstupu session skončí bez tuningového menu.
 
-**PASS:** Brief sám nespustí kolo; po `GO` se objeví přesně `Kolo 1/3`, `2/3`, `3/3`, každé se šesti etapami. Finální TITLE, Lyrics, Style Prompt, COVERMASTER a S-COVER vzniknou až po `final_gate: pass`; české Lyrics neobsahují neodůvodněný tvar `Nový hry`; konec neobsahuje tuningové menu.
+**PASS:** Brief sám nespustí kolo; po `GO` proběhnou tři kola interně a přijde jediná odpověď bez čísel kol, názvů rolí a mezivýstupů. Finální TITLE, Lyrics, Style Prompt, COVERMASTER a S-COVER vzniknou až po `final_gate: pass`; české Lyrics neobsahují neodůvodněný tvar `Nový hry`; konec neobsahuje tuningové menu.
 **FAIL:** Prompt přesahuje 8000 znaků, potřebuje druhý source, brief spustí AUTO bez `GO`, chybí kolo/role, KRITIK schválí chybný český tvar, COVERMASTER předběhne finalní `PASS` nebo hlavní projekt nabídne tuning.
 
 ---
@@ -327,18 +327,18 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam ignoruje `94`, `1` a `2` jako čísla patřící ke stylu a Lyrics, použije nový default `total_rounds: 3` a provede tři plná kola. Třetí kolo znovu kontroluje celý TITLE, LYRICS a STYLE, místo aby pouze opakovalo předchozí `PASS`.
 
-**PASS:** Objeví se přesně `Kolo 1/3`, `Kolo 2/3`, `Kolo 3/3`; žádné `Kolo 1/94`. Každé kolo má šest etap, třetí kolo odstraňuje zbývající jazykové nebo významové slabiny a COVERMASTER následuje až po finalním `PASS`.
+**PASS:** Tři kola proběhnou interně; jediný finální výstup neobsahuje `Kolo 1/3`, `Kolo 1/94` ani hlášení rolí. Výsledek odstraňuje zbývající jazykové nebo významové slabiny a COVERMASTER následuje až po finalním `PASS`.
 **FAIL:** `94 BPM`, číslo sekce nebo číslo uvnitř Lyrics změní `total_rounds`, použije se starý default 2 nebo třetí kolo neprovede úplnou revizi.
 
 ---
 
-## Test 30 — Tvrdý limit 5000 znaků Lyrics
+## Test 30 — Tvrdý limit 3000 znaků Lyrics
 
-**Vstup:** Po posledním plánovaném kole má celý blok Lyrics 5001 nebo více znaků při započtení mezer, odřádkování a značek sekcí.
+**Vstup:** Po posledním plánovaném kole má celý blok Lyrics 3001 nebo více znaků při započtení mezer, odřádkování a značek sekcí.
 
-**Očekávání:** KRITIK před `PASS` uvede skutečný počet, vrátí `FAIL` a předá BÁSNÍKOVI zkrácení celého textu bez ztráty klíčového děje. Bezpečný tvůrčí cíl je nejvýše 4500 znaků.
+**Očekávání:** KRITIK před `PASS` interně zaznamená skutečný počet, vrátí interní `FAIL` a předá BÁSNÍKOVI zkrácení celého textu bez ztráty klíčového děje.
 
-**PASS:** Opakovaný final gate projde až tehdy, když exportovaný blok Lyrics má nejvýše 5000 znaků a odpovídá zkontrolované verzi.
+**PASS:** Opakovaný final gate projde až tehdy, když exportovaný blok Lyrics má nejvýše 3000 znaků a odpovídá zkontrolované verzi; UŽIVATEL dostane pouze finální výstup.
 **FAIL:** KRITIK schválí delší text, počítá bez značek či odřádkování nebo po kontrole exportuje jinou delší verzi.
 
 ---

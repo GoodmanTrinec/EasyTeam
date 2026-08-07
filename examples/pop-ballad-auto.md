@@ -1,6 +1,6 @@
 # Example: Pop ballad — plné AUTO po `GO`
 
-Ukázka, jak krátký brief čeká na `GO` a potom AUTO provede dvě plná kola bez dalšího dotazu.
+Interní diagnostický transcript ukazuje, jak krátký brief čeká na `GO` a potom AUTO provede dvě plná kola. V aktuálním uživatelském režimu se průběh kol nezobrazuje; viditelný je pouze finální výstup.
 
 ## Inicializace
 

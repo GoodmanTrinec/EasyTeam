@@ -277,3 +277,10 @@ Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptanc
 - Po przeprowadzonych testach UŻYTKOWNIK ocenił EasyTeam na **celujący**.
 - Nie dodano kolejnych funkcji do głównego workflow; utrzymano prosty przebieg `brief → GO → AUTO → final PASS → Suno`.
 - Tuning pozostaje świadomie poza zakresem v1.1 i będzie osobnym projektem.
+
+## 2026-08-07 — Limit Lyrics 3000 i tylko wynik finalny
+
+- Ustawiono twardy limit całego bloku Lyrics na 3000 znaków wraz ze spacjami, nowymi liniami i tagami sekcji.
+- Wszystkie rundy, poprawki i kontrole po `GO` odbywają się wewnętrznie.
+- UŻYTKOWNIK otrzymuje jedną odpowiedź dopiero po finalnym `PASS`: TITLE, LYRICS, STYLE PROMPT, COVERMASTER i S-COVER.
+- Zsynchronizowano główny prompt, role, workflow, QA, dokumentację oraz angielską lokalizację.
