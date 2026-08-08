@@ -34,11 +34,10 @@ COVERMASTER je samostatná finální role pro přípravu specifikace S-coveru. A
 - Neúčastnit se skladatelských kol
 - Neaktivovat se při `final_gate: not_run` ani `final_gate: fail`
 - Neměnit Lyrics ani Style Prompt
-- Neměnit schválený TITLE
+- Neměnit schválený TITLE a poměr stran
 - Neměnit význam příběhu
 - Nevytvářet falešně pozitivní konec
 - Nekopírovat obrázek dodaný pouze jako referenci velikosti nebo poměru stran
-- Nepoužívat poměr **443:591** ani obecný **3:4**
 - Nepřidávat další text, pokud UŽIVATEL dodal vlastní text pro cover
 
 ## Text na S-coveru
