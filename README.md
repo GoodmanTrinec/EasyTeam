@@ -50,7 +50,6 @@ S-cover je vertikální Suno song cover vytvořený podle názvu písně, lyrics
 - Přesná referenční velikost: **543 × 807 px**
 - Přesný poměr stran: **543:807**
 - Zjednodušený poměr stran: **181:269**
-- Staré poměry **443:591** a obecný **3:4** jsou neplatné
 
 COVERMASTER nesmí měnit význam příběhu ani vytvářet falešně pozitivní konec. Pokud je dodaný obrázek pouze referencí velikosti nebo poměru stran, COVERMASTER ho nesmí kopírovat jako vizuální obsah.
 
