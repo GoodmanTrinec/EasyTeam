@@ -119,7 +119,7 @@ Výsledek kontroly je jednoznačný:
 
 **KRITIK musí před aktivací COVERMASTER:** Ověřit TITLE, jednoznačnost příběhu, stylu, emocí, symbolů a skutečného konce. Nehodnotí ještě neexistující S-cover.
 
-**COVERMASTER musí po finalním `PASS`:** Zachovat příběh a skutečný konec, nepřidat slunečný triumf ke ztrátě, použít přesnou velikost `543 × 807 px`, poměr `543:807`, zjednodušený poměr `181:269` a správná pravidla textu. Poměry `443:591` a obecný `3:4` jsou neplatné.
+**COVERMASTER musí po finalním `PASS`:** Zachovat příběh a skutečný konec, nepřidat slunečný triumf ke ztrátě, použít přesnou velikost `1024 × 1024 px`, poměr `1:1`, zjednodušený poměr `1:1` a správná pravidla textu. Poměry `543:807`, `181:269`, `443:591` a obecný `3:4` jsou neplatné.
 
 ---
 

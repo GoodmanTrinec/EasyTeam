@@ -45,11 +45,11 @@ Finální workflow je:
 
 ## S-cover
 
-S-cover je vertikální Suno song cover vytvořený podle názvu písně, lyrics a příběhu, jazyka, hudebního stylu, emocí, symbolů a konce příběhu.
+S-cover je čtvercový Suno song cover vytvořený podle názvu písně, lyrics a příběhu, jazyka, hudebního stylu, emocí, symbolů a konce příběhu.
 
-- Přesná referenční velikost: **543 × 807 px**
-- Přesný poměr stran: **543:807**
-- Zjednodušený poměr stran: **18:27**
+- Přesná referenční velikost: **1024 × 1024 px**
+- Přesný poměr stran: **1:1**
+- Zjednodušený poměr stran: **1:1**
 
 COVERMASTER nesmí měnit význam příběhu ani vytvářet falešně pozitivní konec. Pokud je dodaný obrázek pouze referencí velikosti nebo poměru stran, COVERMASTER ho nesmí kopírovat jako vizuální obsah.
 

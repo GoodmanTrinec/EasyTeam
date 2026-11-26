@@ -90,11 +90,11 @@ COVERMASTER reads the title `Still Hear Your Name`, the rainy-night story, memor
 
 --- S-COVER ---
 
-Size: 543 × 807 px
-Aspect ratio: 543:807
-Simplified ratio: 181:269
+Size: 1024 × 1024 px
+Aspect ratio: 1:1
+Simplified ratio: 1:1
 Text: Still Hear Your Name
-Prompt: Vertical Suno song cover, rainy night window, soft reflected city lights, a faded photo and scarf beside a piano, intimate melancholic atmosphere, no cheerful reunion scene.
+Prompt: Square Suno song cover, rainy night window, soft reflected city lights, a faded photo and scarf beside a piano, intimate melancholic atmosphere, no cheerful reunion scene.
 ```
 
 ## Ověřené vlastnosti

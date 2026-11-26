@@ -131,3 +131,9 @@ UŽIVATEL otestoval finální TITLE, Lyrics a Style Prompt v Suno a podle specif
 - UŽIVATEL po dokončených testech ohodnotil EasyTeam známkou **celující**.
 - Stav v1.1: stabilní vydání; bez dalších změn hlavního workflow.
 - Budoucí tuning je mimo rozsah této verze a patří do samostatného projektu.
+
+## 2026-11-26 — Změna formátu S-coveru
+
+- Historické výsledky výše platí pro původní formát.
+- Nové očekávání: 1024 × 1024 px, poměr 1:1, zjednodušený poměr 1:1.
+- Nový live test: dosud neproveden.

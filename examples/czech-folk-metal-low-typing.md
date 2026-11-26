@@ -101,11 +101,11 @@ COVERMASTER vychází z názvu `Rytířův věčný pokoj`, temného lesního p�
 
 --- S-COVER ---
 
-Size: 543 × 807 px
-Aspect ratio: 543:807
-Simplified ratio: 181:269
+Size: 1024 × 1024 px
+Aspect ratio: 1:1
+Simplified ratio: 1:1
 Text: Rytířův věčný pokoj
-Prompt: Vertical Suno song cover, an armored knight at the edge of a dark forest at dawn, dim embers on a lowered sword, solemn folk metal atmosphere, cinematic shadows, no triumphant battle pose, no happy-ending rewrite.
+Prompt: Square Suno song cover, an armored knight at the edge of a dark forest at dawn, dim embers on a lowered sword, solemn folk metal atmosphere, cinematic shadows, no triumphant battle pose, no happy-ending rewrite.
 ```
 
 ## Ověřené vlastnosti

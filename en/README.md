@@ -44,7 +44,7 @@ The completed session provides:
 --- S-COVER ---
 ```
 
-An S-cover uses exactly **543 × 807 px**, aspect ratio **543:807**, simplified ratio **181:269**.
+An S-cover uses exactly **1024 × 1024 px**, aspect ratio **1:1**, simplified ratio **1:1**.
 
 ## Files
 

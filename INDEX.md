@@ -39,7 +39,7 @@ Anglická lokalizace: [en/README.md](en/README.md).
 - Po všech kolech následuje samostatný final gate KRITIK; COVERMASTER se aktivuje pouze po `PASS`.
 - Lyrics mají tvrdý limit 3000 znaků včetně mezer, odřádkování a značek; před `PASS` se současně kontrolují jména, aliasy a tagy skutečných umělců či producentů.
 - Výstupem je vždy **TITLE → Lyrics → Style Prompt → COVERMASTER → S-cover**.
-- S-cover používá přesnou velikost **543 × 807 px**, poměr **543:807** a zjednodušený poměr **181:269**.
+- S-cover používá přesnou velikost **1024 × 1024 px**, poměr **1:1** a zjednodušený poměr **1:1**.
 - Vstup toleruje mix PL/CZ/EN a nářečí po naszymu.
 - Český výstup je standardní čeština, pokud brief výslovně nepožaduje nářečí nebo hovorový styl.
 - Jediný `prompts/chatgpt-project-instructions.md` se vkládá přímo do Project Instructions a musí zůstat pod limitem 8000 znaků.

@@ -114,9 +114,9 @@ COVERMASTER does not participate in rounds and activates only when `final_gate: 
 
 S-COVER is the final visual specification/prompt:
 
-- `Size: 543 × 807 px`,
-- `Aspect ratio: 543:807`,
-- `Simplified ratio: 181:269`,
+- `Size: 1024 × 1024 px`,
+- `Aspect ratio: 1:1`,
+- `Simplified ratio: 1:1`,
 - the old `443:591` and generic `3:4` are forbidden,
 - default text: TITLE plus artist and author only if supplied,
 - custom cover text from the USER replaces everything and must be used exactly, with no extra words.

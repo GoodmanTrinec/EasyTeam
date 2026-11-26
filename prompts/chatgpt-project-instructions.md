@@ -114,9 +114,9 @@ COVERMASTER se neúčastní kol a aktivuje se pouze při `final_gate: pass`, po 
 
 S-COVER je finální vizuální specifikace/prompt:
 
-- `Size: 543 × 807 px`,
-- `Aspect ratio: 543:807`,
-- `Simplified ratio: 181:269`,
+- `Size: 1024 × 1024 px`,
+- `Aspect ratio: 1:1`,
+- `Simplified ratio: 1:1`,
 - staré `443:591` a obecné `3:4` jsou zakázané,
 - výchozí text: TITLE + interpret a autor pouze pokud byli zadáni,
 - vlastní cover text od UŽIVATELE nahrazuje vše a musí být použit přesně bez dalších nápisů.

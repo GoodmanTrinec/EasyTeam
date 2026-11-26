@@ -15,15 +15,15 @@ COVERMASTER je samostatná finální role pro přípravu specifikace S-coveru. A
 
 ## Výstupy
 - **COVERMASTER** — krátké vyhodnocení názvu, příběhu, jazyka, hudebního stylu, emocí, symbolů a konce příběhu
-- **S-cover** — finální zadání pro vertikální Suno song cover
+- **S-cover** — finální zadání pro čtvercový Suno song cover
 
 ## Must do
 - Aktivovat se pouze po dokončení všech kol a potvrzeném `final_gate: pass`
 - Respektovat význam příběhu a jeho skutečný konec
 - Vycházet z názvu, lyrics, jazyka, hudebního stylu, emocí, symbolů a konce příběhu
-- Použít přesnou referenční velikost **543 × 807 px**
-- Použít přesný poměr stran **543:807**
-- Uvést zjednodušený poměr stran **181:269**
+- Použít přesnou referenční velikost **1024 × 1024 px**
+- Použít přesný poměr stran **1:1**
+- Uvést zjednodušený poměr stran **1:1**
 - Označit staré poměry **443:591** a obecný **3:4** jako neplatné
 - Zahrnout název písně do výchozího textu coveru
 - Přidat interpreta pouze tehdy, pokud ho UŽIVATEL zadal

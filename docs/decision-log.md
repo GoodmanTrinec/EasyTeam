@@ -139,3 +139,9 @@ Tento deník zaznamenává klíčová rozhodnutí o směřování EasyTeam proje
 **Důvody:** Kratší Lyrics lépe odpovídají požadovanému exportu a skrytí pracovního průběhu udržuje low-typing workflow přehledné.
 
 **Dopad:** Mezivýstupy, názvy rolí, čísla kol a dílčí `PASS`/`FAIL` se nezobrazují. Finální odpověď zachovává sekce TITLE, LYRICS, STYLE PROMPT, COVERMASTER a S-COVER.
+
+### 2026-11-26 — Čtvercový S-cover
+
+**Rozhodnutí:** Nový závazný formát je 1024 × 1024 px, poměr stran i zjednodušený poměr 1:1. Nahrazuje dřívější vertikální formát.
+
+**Dopad:** Obě jazykové verze promptu, COVERMASTER, dokumentace, příklady a QA používají čtvercový formát. Historické záznamy zůstávají beze změny.

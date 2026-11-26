@@ -284,3 +284,9 @@ Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptanc
 - Wszystkie rundy, poprawki i kontrole po `GO` odbywają się wewnętrznie.
 - UŻYTKOWNIK otrzymuje jedną odpowiedź dopiero po finalnym `PASS`: TITLE, LYRICS, STYLE PROMPT, COVERMASTER i S-COVER.
 - Zsynchronizowano główny prompt, role, workflow, QA, dokumentację oraz angielską lokalizację.
+
+## 2026-11-26 — S-cover: format kwadratowy
+
+- Nowy obowiązujący format: 1024 × 1024 px, proporcje 1:1 (również uproszczone 1:1).
+- Zsynchronizowano główne prompty CZ/EN, COVERMASTER, dokumentację, przykłady i kryteria QA. Poprzednie wpisy opisują historyczny format.
+- Praktyczny test tworzenia nowej piosenki pozostaje do wykonania.
