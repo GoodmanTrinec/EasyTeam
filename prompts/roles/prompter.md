@@ -35,3 +35,8 @@ PROMPTER v každém plném kole aktualizuje Style Prompt pro Suno na základě d
 - PROMPTER pracuje na pokyn role MODERÁTOR
 - Jeho výstup je hotový Style Prompt, ne diskuze
 - Po každém kole předá aktualizovaný Style Prompt roli KRITIK a následně MODERÁTOR; COVERMASTER navazuje až po finalním `PASS`
+
+## Závazný standard S-COVER
+- PROMPTER musí před předáním výstupu roli KRITIK a před navazujícím COVERMASTER prosadit jediný povolený formát S-COVER: **1024 × 1024 px**, **Aspect ratio: 1:1**, **Simplified ratio: 1:1**.
+- Tento standard platí pro každou session bez výjimky; nesmí jej přepsat historický zápis, ukázka ani starší instrukce. Jakýkoli rozpor musí být opraven před finalním PASS.
+- Parametry obálky patří výhradně do specifikace S-COVER, nikoli do hudebního Style Promptu. COVERMASTER zůstává aktivní až po finalním PASS.
