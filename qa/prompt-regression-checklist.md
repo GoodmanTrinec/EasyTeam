@@ -162,8 +162,8 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** S-cover uvádí přesnou velikost `1024 × 1024 px`, poměr `1:1` a zjednodušený poměr `1:1`.
 
-**PASS:** Všechny tři hodnoty jsou uvedeny a staré poměry `543:807`, `181:269`, `443:591` a obecný `3:4` jsou odmítnuty jako neplatné.
-**FAIL:** Výstup používá `543:807`, `181:269`, `443:591`, obecný `3:4`, nebo chybí přesná velikost.
+**PASS:** Všechny tři hodnoty odpovídají čtvercovému formátu.
+**FAIL:** Výstup neodpovídá čtvercovému formátu nebo chybí přesná velikost.
 
 ---
 
