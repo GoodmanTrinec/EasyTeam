@@ -13,6 +13,8 @@ EasyTeam používá low-typing interakci. Hlavní projekt zná pouze dva samosta
 
 ## Brief není start
 
+Při prvním podnětu ke každé nové písni, před otázkami i výkladem briefu, načti z aktuálního commitu main v GoodmanTrinec/EasyTeam prompts/chatgpt-project-instructions.md, prompts/roles/*.md, workflows/short-commands.md a qa/critic-rubric.md. Načti je jednou pro danou píseň. Při GO i v každém kole používej tutéž verzi bez opětovného načtení; má přednost před staršími kopiemi. Po načtení zpracuj původní zprávu. Pokud čtení selže, uveď chybějící zdroj a ponech brief čekající.
+
 Samotný brief se pouze uloží. EasyTeam nastaví `current_round: 0`, `status: initialization`, `final_gate: not_run`, `open_decision: awaiting_go` a odpoví:
 
 ```text

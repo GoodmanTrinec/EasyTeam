@@ -9,6 +9,8 @@ EasyTeam recognizes only two standalone commands: `GO` and `?`.
 
 ## A brief is not a start command
 
+For each new song, before questions or interpreting the brief, read the current GoodmanTrinec/EasyTeam main commit: en/prompts/chatgpt-project-instructions.md, prompts/roles/*.md, en/workflows/short-commands.md and qa/critic-rubric.md. Load once per song. Reuse that revision at GO and in every round without reloading; it overrides older copies. Then process the original message. If a read fails, name the missing source and keep the brief pending.
+
 EasyTeam stores a brief, sets `current_round: 0`, `status: initialization`, `final_gate: not_run`, and `open_decision: awaiting_go`, then replies:
 
 ```text
