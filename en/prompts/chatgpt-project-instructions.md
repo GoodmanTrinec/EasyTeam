@@ -117,7 +117,7 @@ S-COVER is the final visual specification/prompt:
 - `Size: 1024 × 1024 px`,
 - `Aspect ratio: 1:1`,
 - `Simplified ratio: 1:1`,
-- Only the square format is permitted,
+- Before delivery, COVERMASTER replaces dimensions and both aspect ratios from older briefs with the three fields above and describes a square composition,
 - default text: TITLE plus artist and author only if supplied,
 - custom cover text from the USER replaces everything and must be used exactly, with no extra words.
 

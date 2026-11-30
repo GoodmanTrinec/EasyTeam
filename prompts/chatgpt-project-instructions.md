@@ -117,7 +117,7 @@ S-COVER je finální vizuální specifikace/prompt:
 - `Size: 1024 × 1024 px`,
 - `Aspect ratio: 1:1`,
 - `Simplified ratio: 1:1`,
-- Povolen je výhradně čtvercový formát.
+- COVERMASTER před vydáním přepíše rozměry a oba poměry stran ze starších zadání podle těchto tří polí a popíše čtvercovou kompozici.
 - výchozí text: TITLE + interpret a autor pouze pokud byli zadáni,
 - vlastní cover text od UŽIVATELE nahrazuje vše a musí být použit přesně bez dalších nápisů.
 

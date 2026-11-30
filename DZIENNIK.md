@@ -92,13 +92,7 @@ Po wszystkich rundach Krytyk wykonuje osobną kontrolę końcową, która nie je
 
 COVERMASTER uruchamia się dopiero po `FINAL PASS` i zatwierdzeniu TITLE, LYRICS oraz STYLE PROMPT. Przygotowuje scenę, postać lub obiekt, tło, symbolikę, kompozycję, światło, kolorystykę, typografię, tekst i elementy zabronione.
 
-Obowiązujący format S-COVER:
-
-```text
-543 × 807 px
-Aspect ratio: 543:807
-Simplified ratio: 181:269
-```
+Ówczesny format S-COVER zastąpiła decyzja z 26 listopada. Aktualne pola określa szablon w `prompts/chatgpt-project-instructions.md`.
 
 Domyślnie okładka zawiera TITLE. Jeśli podano artystę lub autora, tekst jest rozszerzany zgodnie ze specyfikacją. Jeżeli użytkownik poda własny tekst okładki, należy użyć dokładnie jego treści bez dodatkowych napisów.
 
@@ -153,7 +147,7 @@ Zakończone i połączone z gałęzią `main`.
 - PROMPTCISTA uczestniczy w każdej rundzie, a Style Prompt rozwija się równolegle z Lyrics.
 - Stan zawiera `current_title`, `current_lyrics` i `current_style`; TITLE powstaje najpóźniej w pierwszej rundzie i zmienia się razem z historią.
 - Po wszystkich rundach działa osobny finalny gate KRYTYKA. `FAIL` blokuje dalszy proces aż do poprawki i ponownego `PASS`.
-- COVERMASTER uruchamia się wyłącznie po finalnym `PASS` i przygotowuje analizę oraz finalną specyfikację S-COVER w rozmiarze `543 × 807 px`.
+- COVERMASTER uruchamia się wyłącznie po finalnym `PASS` i przygotowuje analizę oraz finalną specyfikację S-COVER według ówczesnego szablonu.
 - Usunięto UTF-8 BOM ze wszystkich plików tekstowych w repozytorium.
 
 ### Weryfikacja i publikacja

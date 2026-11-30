@@ -78,7 +78,7 @@ Test ještě použil výslovné `Počet kol: 2 kola`, aby starý parser nezaměn
 | Samostatný final gate skončil `PASS` | PASS |
 | TITLE, LYRICS, STYLE PROMPT, COVERMASTER a S-COVER vznikly ve správném pořadí | PASS |
 | COVERMASTER následoval až po finalním `PASS` | PASS |
-| Rozměr S-coveru zůstal `543 × 807 px`, `543:807`, `181:269` | PASS |
+| S-cover odpovídal tehdejší šabloně (historický test) | PASS |
 | Výstup neobsahoval chybný tvar `Nový hry` | PASS |
 | Session skončila bez tuningového menu | PASS |
 | UŽIVATEL ověřil výsledek v Suno a zpracoval S-cover | PASS |
@@ -114,7 +114,7 @@ UŽIVATEL otestoval finální TITLE, Lyrics a Style Prompt v Suno a podle specif
 
 - `prompts/chatgpt-project-instructions.md`: 5973 znaků, tedy pod limitem 8000.
 - Očekávaná choreografie v testu: 3× PROMPTER, 3× KRITIK a 3× závěrečný MODERÁTOR; skutečný výstup odpovídal.
-- Rozměr S-coveru zůstal `543 × 807 px`, poměr `543:807`, zjednodušený poměr `181:269`.
+- Rozměry a oba poměry stran odpovídaly šabloně platné v době testu.
 - Po live testu byla provedena pouze významově zpřesňující oprava formulace `celé číslice` na `celého čísla`; finální prompt tak vzrostl z 5967 na 5973 znaků. Podle rozhodnutí UŽIVATELE se druhý live test nespouštěl.
 - Další scénáře checklistu nebyly v této iteraci spouštěny; podle rozhodnutí UŽIVATELE proběhl zatím pouze jeden test.
 

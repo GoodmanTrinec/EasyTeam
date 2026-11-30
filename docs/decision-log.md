@@ -78,7 +78,7 @@ Tento deník zaznamenává klíčová rozhodnutí o směřování EasyTeam proje
 - PROMPTER je povinný v každém kole.
 - BÁSNÍK navrhne TITLE nejpozději v prvním kole a aktualizuje ho po změně příběhu.
 - Finalní `FAIL` vrací práci odpovědné roli a KRITIK kontrolu opakuje až do `PASS`.
-- COVERMASTER pouze připravuje specifikaci S-coveru po finalním `PASS`; rozměr zůstává `543 × 807 px`.
+- COVERMASTER pouze připravuje specifikaci S-coveru po finalním `PASS` podle tehdejší šablony.
 
 ---
 
