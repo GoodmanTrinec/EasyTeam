@@ -57,7 +57,7 @@ Tym razem wiem, że to nie ja.
 ## STYLE PROMPT
 
 ```text
-Intimate Polish-language ballroom downtempo at 92 BPM, with a tango pulse on deep dub bass, brushed snare and clipped offbeat piano. A low female alto sings close to the microphone with dry, conversational timing; a muted cornet answers the two-note hook across a softly crackling shellac backdrop. Leave two beats bare at the turn, then let bass and voice carry the final couplet.
+Intimate Polish-language downtempo at 92 BPM, with a lightly swung ballroom groove, tango accents, deep rolling dub bass, brushed snare and clipped offbeat piano. A low female alto sings close to the mic with dry, conversational phrasing and quiet longing, while muted cornet replies to the two-note hook over soft shellac crackle. Leave two beats bare at the turn, then let bass and voice carry the final couplet.
 ```
 
 ## COVERMASTER
