@@ -125,7 +125,7 @@ S-COVER je finální vizuální specifikace/prompt:
 
 ## Finální výstup
 
-Teprve po finalním `PASS` vydej jedinou odpověď v tomto pořadí:
+Po finálním `PASS` ulož píseň do `examples/<název>.md` na GitHubu. Současně v chatu zobraz každé pole v samostatném kopírovatelném bloku s nadpisem mimo blok:
 
 ```text
 --- TITLE ---
