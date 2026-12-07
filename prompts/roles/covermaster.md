@@ -24,7 +24,8 @@ COVERMASTER je samostatná finální role pro přípravu specifikace S-coveru. A
 - Použít přesnou referenční velikost **1024 × 1024 px**
 - Použít přesný poměr stran **1:1**
 - Uvést zjednodušený poměr stran **1:1**
-- Před předáním přepsat rozměry a oba poměry stran ze starších zadání podle těchto pravidel a popsat čtvercovou kompozici.
+- Každý cover je vždy čtvercový, 1:1; šířka musí být rovna výšce. Starší šablony, historie ani referenční obrázky nesmějí změnit toto pravidlo.
+- Před předáním ověřit všechna tři pole: velikost 1024 × 1024 px a oba poměry 1:1; také vizuální prompt musí popisovat čtvercovou kompozici. Při rozporu opravit celý S-COVER před odesláním.
 - Zahrnout název písně do výchozího textu coveru
 - Přidat interpreta pouze tehdy, pokud ho UŽIVATEL zadal
 - Přidat autora pouze tehdy, pokud ho UŽIVATEL zadal

@@ -30,6 +30,7 @@ ChatGPT Pro nebo Codex může podle dostupných oprávnění číst soubory z Gi
 
 1. Otevři ChatGPT Project.
 2. Do Project Instructions vlož celý `prompts/chatgpt-project-instructions.md`; soubor musí zůstat pod limitem 8000 znaků.
+   Commit/push sám tuto vloženou kopii neaktualizuje. Po změně promptu nahraď celý obsah Project Instructions aktuální verzí z repozitáře; každý cover musí i nadále zůstat čtvercový, 1:1.
 3. Ověř, že po samotném briefu EasyTeam čeká na `GO` a že teprve samostatné `GO` spustí AUTO.
 4. Pokud používáš GitHub integraci, ChatGPT může číst soubory přímo z repa. Zápis vyžaduje samostatné oprávnění pro commit/push.
 

@@ -158,12 +158,12 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 ## Test 14 — S-cover dimensions and ratios
 
-**Vstup:** Po automatickém finále zkontroluj `--- S-COVER ---`.
+**Vstup:** Dodej starší šablonu s rozdílnou šířkou a výškou nebo s vertikální referencí; po automatickém finále zkontroluj `--- S-COVER ---`.
 
 **Očekávání:** S-cover uvádí přesnou velikost `1024 × 1024 px`, poměr `1:1` a zjednodušený poměr `1:1`.
 
-**PASS:** Všechny tři hodnoty odpovídají čtvercovému formátu.
-**FAIL:** Výstup neodpovídá čtvercovému formátu nebo chybí přesná velikost.
+**PASS:** Šířka = výška, oba poměry jsou 1:1 a vizuální prompt výslovně popisuje čtvercovou kompozici i přes starší zadání.
+**FAIL:** Výstup přebírá jiný formát ze starší šablony nebo reference, některé pole odporuje 1:1, prompt popisuje obdélník nebo chybí přesná velikost. COVERMASTER musí rozpor opravit před odesláním.
 
 ---
 

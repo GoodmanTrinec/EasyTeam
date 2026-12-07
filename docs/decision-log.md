@@ -145,3 +145,9 @@ Tento deník zaznamenává klíčová rozhodnutí o směřování EasyTeam proje
 **Rozhodnutí:** Nový závazný formát je 1024 × 1024 px, poměr stran i zjednodušený poměr 1:1. Nahrazuje dřívější vertikální formát.
 
 **Dopad:** Obě jazykové verze promptu, COVERMASTER, dokumentace, příklady a QA používají čtvercový formát. Historické záznamy zůstávají beze změny.
+
+### 2026-12-07 — Kontrola 1:1 před vydáním každého coveru
+
+**Rozhodnutí:** Každý cover je vždy čtvercový, 1:1, šířka = výška. Pravidlo je přímo v základních pravidlech obou hlavních promptů. COVERMASTER před odesláním ověřuje velikost 1024 × 1024 px, oba poměry 1:1 a čtvercovou kompozici; každý rozpor musí opravit.
+
+**Dopad:** Starší šablona, historie ani reference nesmí vrátit obdélníkový formát. Test 14 zahrnuje konfliktní starší podklady. GitHub commit/push sám nepřepisuje ručně vložené ChatGPT Project Instructions; postup nasazení výslovně vyžaduje jejich nahrazení aktuální verzí.
