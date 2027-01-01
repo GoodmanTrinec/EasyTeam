@@ -12,9 +12,10 @@ Výsledek kontroly je jednoznačný:
 
 ## 1. Kvalita rýmů (Rhyme quality)
 
+**Hlavní kritérium — tvrdá brána:** jediný nevyhovující rým znamená automatický `FAIL`. Příběh, emoce ani rytmus nemohou vadný rým kompenzovat. Pokud schéma nefunguje, BÁSNÍK smí změnit rýmové schéma (např. AABB na ABAB), přepracovat celou sloku nebo celý text. KRITIK poté znovu ověří všechny rýmy, gramatiku, rytmus a zachování briefu.
+
 **PASS:** Rýmy jsou skutečné, zvukově přesvědčivé, přirozené.
-- `"Měsíc svítí nad lesy / Cestu nocí nevidíš"` — čistý rým `í` kmenový, nejen koncovka
-- `"Plamen hoří v kamnech / Ozvěna zní v dálkách"` — rým `ech` × `ách`, funkční a znělý
+- `"V okně zhasíná poslední svíce / Noc už nám neprozradí více"` — zvukově přesvědčivý rým svíce/více, přirozený význam.
 
 **FAIL:** Rýmy jsou násilné, pouze koncovkové, nebo nesedí významem.
 - `"Láska je jak květina / Která krásně rozkvétá"` — pouze koncovka `á`, slova se nerýmují zvukově
