@@ -284,3 +284,9 @@ Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptanc
 - Nowy obowiązujący format: 1024 × 1024 px, proporcje 1:1 (również uproszczone 1:1).
 - Zsynchronizowano główne prompty CZ/EN, COVERMASTER, dokumentację, przykłady i kryteria QA. Poprzednie wpisy opisują historyczny format.
 - Praktyczny test tworzenia nowej piosenki pozostaje do wykonania.
+
+## 2027-01-01 — Inicjalizacja z GitHuba i główna bramka rymów
+
+- Dodano AGENTS.md jako punkt wejścia, a ustawienia projektu ChatGPT wskazują aktualne instrukcje na main; odczyt 13/13 plików potwierdzony.
+- Rymy są głównym kryterium: jeden wadliwy rym oznacza FAIL w każdej rundzie i final gate. Przy nieskutecznym schemacie BÁSNÍK może zmienić schemat, przepisać zwrotkę lub cały tekst, zachowując brief.
+- Zaktualizowano główny prompt, role BÁSNÍK/KRITIK, rubrykę QA i dziennik decyzji. Test pełnego AUTO pozostaje do wykonania.
