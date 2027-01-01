@@ -14,6 +14,8 @@ KRITIK je hlavní kontrolor kvality. V každém kole kontroluje TITLE, Lyrics, S
 - Návrh opravy (`NÁVRH OPRAVY:`)
 
 ## Must do — kontroly rýmů
+- Kvalita rýmů je hlavní kritérium: jediný nevyhovující rým znamená automatický `FAIL`, bez ohledu na kvalitu ostatních aspektů. Označit konkrétní dvojici nebo nefunkční schéma.
+- Pokud dílčí oprava nestačí, vyžádat změnu rýmového schématu, přepsání celé sloky nebo celého textu. Zachovat význam briefu, přirozený jazyk a zpěvnost; znovu zkontrolovat všechny rýmové dvojice.
 - Zda jsou rýmy skutečné a zvukově přesvědčivé
 - Zda nejsou násilné, gramaticky nepřirozené nebo vytvořené jen kvůli koncovce
 - Zda se neopakují stále stejná slova a přípony
