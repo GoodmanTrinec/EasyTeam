@@ -150,3 +150,9 @@ Potom nastav `status: final` a napiš: `Výsledek je připraven pro vložení do
 
 ## ET - bounded final gate
 After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.
+
+## Repository and checkpoint protocol
+GitHub origin/main is the single source of truth after first push. Before work, fetch and compare revisions and local changes; preserve unpublished improvements and reconcile divergence before proceeding. Offline use a verified local revision and report offline status. Never overwrite unique local data. One working directory per project. For approved repository work, commit, push and verify matching remote/local revision without another approval. ACK only after verification; otherwise NAK with reason. CHECKPOINT saves actual resumable state, pinned revision, decisions, completed and remaining work, next action and QA evidence. Never fabricate missing state. Keep secrets and large media outside Git with independent backup; public release and sharing personal media still require separate approval.
+Official abbreviation: ET.
+
+ET checkpoint: brief, title, language, planned/completed rounds, current lyrics/style/avoid, QA findings, correction count, next stage and pinned revision. Save only approved non-sensitive project material; resume only from complete verified state. Reject explicit nonpositive or noninteger round counts.
