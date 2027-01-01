@@ -151,3 +151,9 @@ Tento deník zaznamenává klíčová rozhodnutí o směřování EasyTeam proje
 **Rozhodnutí:** Každý cover je vždy čtvercový, 1:1, šířka = výška. Pravidlo je přímo v základních pravidlech obou hlavních promptů. COVERMASTER před odesláním ověřuje velikost 1024 × 1024 px, oba poměry 1:1 a čtvercovou kompozici; každý rozpor musí opravit.
 
 **Dopad:** Starší šablona, historie ani reference nesmí vrátit obdélníkový formát. Test 14 zahrnuje konfliktní starší podklady. GitHub commit/push sám nepřepisuje ručně vložené ChatGPT Project Instructions; postup nasazení výslovně vyžaduje jejich nahrazení aktuální verzí.
+
+### 2027-01-01 — Rýmy jako hlavní kvalitativní brána
+
+**Rozhodnutí:** Jediný nevyhovující rým automaticky znamená `FAIL`; ostatní vlastnosti textu ho nemohou kompenzovat. Pokud stávající rýmové schéma nefunguje, BÁSNÍK může změnit schéma (AABB ↔ ABAB), přepsat celou sloku nebo celý text, při zachování briefu, významu a přirozeného jazyka.
+
+**Dopad:** KRITIK označí konkrétní dvojice či nefunkční schéma a po opravě zkontroluje všechny rýmy znovu. Platí v každém kole i ve final gate.
