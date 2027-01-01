@@ -93,7 +93,7 @@ After `GO`:
 - update TITLE, Lyrics, Style and Avoid each round,
 - reveal nothing from AUTO until the final `PASS`.
 
-After all rounds, CRITIC runs a separate final gate, rechecking TITLE, Lyrics, Style, Avoid and brief independently of prior PASS. On `FAIL`, the responsible role revises the full artifact and CRITIC rechecks until `PASS`.
+After all rounds, CRITIC runs a separate final gate, rechecking TITLE, Lyrics, Style, Avoid and brief independently of prior PASS. On `FAIL`, the responsible role revises the full artifact and CRITIC rechecks up to three additional attempts after the initial FAIL.
 
 ## Mandatory quality
 
@@ -147,3 +147,6 @@ After final `PASS` and S-COVER validation, save the song to `examples/<title>.md
 ```
 
 Then set `status: final` and write: `Your result is ready to paste into Suno. This session is complete.` Do not offer tuning or another decision menu; tuning belongs to a future separate project.
+
+## ET - bounded final gate
+After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.

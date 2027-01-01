@@ -37,7 +37,7 @@ Finální workflow je:
 - Jedno plné kolo vždy obsahuje KRITIK (otevření) → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK (kontrola) → KRITIK (uzavření).
 - PROMPTER se účastní každého kola; Style Prompt a povinný Avoid se vyvíjejí souběžně s Lyrics.
 - TITLE je navržen nejpozději v prvním kole a mění se, pokud se změní příběh.
-- Po posledním kole následuje samostatný final gate KRITIK. Při `FAIL` odpovědná role opravuje a KRITIK kontroluje znovu až do `PASS`.
+- Po posledním kole následuje samostatný final gate KRITIK. Při `FAIL` odpovědná role opravuje a KRITIK kontroluje znovu nejvýše třikrát po prvním FAIL.
 - Lyrics nesmí překročit 3000 znaků včetně mezer, odřádkování a značek sekcí.
 - Finální TITLE, Lyrics, Style Prompt ani Negative Prompt nesmí obsahovat jména, aliasy nebo tagy skutečných umělců a producentů; dvojznačné fráze typu `fifty grand` se nahrazují bezpečným ekvivalentem.
 - Příprava coveru je zakázána před finalním `PASS`.
@@ -189,3 +189,6 @@ Po finalním výstupu session končí. Hlavní EasyTeam neobsahuje tuning; ten b
 - [GitHub workflow](docs/github-workflow.md)
 - [Rozhodovací deník](docs/decision-log.md)
 - [Dziennik projektu](DZIENNIK.md)
+
+## ET - bounded final gate
+After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.

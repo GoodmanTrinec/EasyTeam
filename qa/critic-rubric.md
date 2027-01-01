@@ -139,5 +139,8 @@ Výsledek kontroly je jednoznačný:
 - Každé plné kolo obsahuje kontrolu KRITIK po aktualizaci Lyrics, Style Promptu i Avoid.
 - `FAIL` uvnitř kola se předá vlastnímu závěrečnému kroku KRITIK, který uloží kompatibilní opravy a nevyřešené chyby pro další kolo.
 - Po všech kolech KRITIK spustí samostatný final gate a znovu zkontroluje TITLE, Lyrics, Style Prompt, Avoid a brief.
-- Při finalním `FAIL` odpovědná role opraví celý dotčený artefakt a KRITIK kontrolu opakuje bez pevného limitu.
+- Při finalním `FAIL` odpovědná role opraví celý dotčený artefakt a KRITIK kontrolu opakuje nejvýše třikrát po prvním FAIL.
 - Příprava coveru nesmí být povolena, dokud final gate nevrátí `PASS`.
+
+## ET - bounded final gate
+After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.

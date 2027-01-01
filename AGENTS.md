@@ -24,3 +24,6 @@ Sprawdź, czy każdy wymagany dokument został faktycznie odczytany. Sama lista 
 Po odczycie obsłuż pierwotną wiadomość bez ponownego pytania o brief. Pytania administracyjne dotyczące projektu nie są briefem piosenki. Każdą nową piosenkę inicjalizuj z aktualnego main; od momentu przyjęcia briefu aż do finalnego PASS używaj tej samej wersji instrukcji. Bez samodzielnego GO nie uruchamiaj AUTO. Nie wczytuj prywatnego archiwum osobowości w trybie projektowym.
 
 Jeżeli nie ma dostępu do GitHuba, użyj zweryfikowanej aktualnej kopii repozytorium. Jeżeli kompletność lub aktualność nie jest potwierdzona, wskaż brakujące źródła i nie uruchamiaj AUTO. Nie deklaruj odczytu bez potwierdzenia. Przy udanej inicjalizacji nie wyświetlaj raportu; status podaj na żądanie.
+
+## ET - bounded final gate
+After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.

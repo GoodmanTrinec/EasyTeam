@@ -93,7 +93,7 @@ Po `GO`:
 - v každém kole aktualizuj TITLE, Lyrics, Style i Avoid,
 - až do finalního `PASS` nic z průběhu AUTO nezobrazuj.
 
-Po posledním kole KRITIK spustí samostatný final gate: znovu zkontroluje TITLE, Lyrics, Style, Avoid i brief bez ohledu na dřívější PASS; není to další kolo. Při `FAIL` odpovědná role opraví celý dotčený artefakt a KRITIK kontrolu opakuje bez limitu až do `PASS`. `GO` nesmí obejít kola ani final gate.
+Po posledním kole KRITIK spustí samostatný final gate: znovu zkontroluje TITLE, Lyrics, Style, Avoid i brief bez ohledu na dřívější PASS; není to další kolo. Při `FAIL` odpovědná role opraví celý dotčený artefakt a KRITIK kontrolu opakuje nejvýše třikrát po prvním FAIL. `GO` nesmí obejít kola ani final gate.
 
 ## Povinná kvalita
 
@@ -147,3 +147,6 @@ Po finálním `PASS` a kontrole S-COVER ulož píseň do `examples/<název>.md` 
 ```
 
 Potom nastav `status: final` a napiš: `Výsledek je připraven pro vložení do Suno. Tato session je dokončena.` Neotvírej tuning ani další rozhodovací menu; tuning patří do samostatného budoucího projektu.
+
+## ET - bounded final gate
+After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.

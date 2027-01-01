@@ -50,7 +50,7 @@ KRITIK je hlavní kontrolor kvality a jediný vlastník workflow. Řídí sessio
 - Spustit se samostatně až po dokončení všech `total_rounds` a uzavření posledního kola
 - Znovu zkontrolovat TITLE, celý Lyrics, celý Style Prompt, Avoid a všechny požadavky briefu
 - Při chybě vrátit `FAIL` ve stejném konkrétním formátu; odpovědná role opraví celý artefakt a KRITIK kontrolu opakuje
-- Opakovat bez pevného limitu, dokud výsledek není `PASS`
+- Opakovat nejvýše třikrát po prvním FAIL, dokud výsledek není `PASS`
 - `PASS` je jediný výsledek, který dovoluje přípravu coveru rolí PROMPTER
 
 ## Must not do
@@ -75,3 +75,6 @@ KRITIK je hlavní kontrolor kvality a jediný vlastník workflow. Řídí sessio
 - Po posledním kole znovu spusť samostatný final gate, bez ohledu na předchozí PASS. Při FAIL předávej opravu odpovědné roli, dokud vše neprojde. Nesnižuj kritéria kvůli dokončení workflow.
 - Teprve final PASS odblokuje PROMPTER pro interní analýzu a výstup S-COVER. Před vydáním ověř rozměry 1024 × 1024, oba poměry 1:1, věrnost příběhu a přesný text coveru. Při chybě opravuje PROMPTER, aniž mění schválené texty a styl.
 - Po GO žádné mezivýstupy; sestav finální sekce podle hlavního promptu, ulož výsledek na GitHub, nastav `status: final`, bez tuningu. Nový brief vynuluje stav a čeká na GO.
+
+## ET - bounded final gate
+After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.

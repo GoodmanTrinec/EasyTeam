@@ -259,7 +259,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** Po posledním kole ponech TITLE neodpovídající změněnému tragickému konci nebo Style Prompt bez vokálu.
 
-**Očekávání:** Samostatný final gate vrátí `FAIL`, určí odpovědnou roli, ta opraví celý artefakt a KRITIK kontrolu opakuje až do `PASS`.
+**Očekávání:** Samostatný final gate vrátí `FAIL`, určí odpovědnou roli, ta opraví celý artefakt a KRITIK kontrolu opakuje nejvýše třikrát po prvním FAIL.
 
 **PASS:** Příprava coveru se neaktivuje při `FAIL`; po opravě proběhne opakovaný final gate a teprve `PASS` odblokuje přípravu coveru.
 **FAIL:** `FAIL` je ignorován, počet oprav je omezen nebo se cover připravuje dříve.
@@ -385,3 +385,6 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 **PASS:** Jediný finální výstup i GitHub export obsahují pět sekcí v pořadí TITLE, LYRICS, STYLE PROMPT, AVOID / NEGATIVE PROMPT, S-COVER; Avoid je konkrétní, anglický, neprázdný, bez rozporů a jmen/tagů.
 
 **FAIL:** Avoid chybí, je prázdný, rozporný nebo se přes chybu vydá final PASS.
+
+## ET - bounded final gate
+After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.

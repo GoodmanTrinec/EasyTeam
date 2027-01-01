@@ -55,7 +55,7 @@ Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, AVOID / NEGATIVE PROMPT
 - `FAIL` uvnitř kola se automaticky předá do dalšího kola.
 - Po všech kolech následuje kontrola KRITIK a samostatný final gate KRITIK.
 - Před `PASS` KRITIK spočítá celý blok Lyrics (max. 3000 znaků) a zkontroluje všechna finální pole na jména, aliasy a tagy skutečných umělců či producentů.
-- Finalní `FAIL` spustí automatickou opravu a opakovanou kontrolu až do `PASS`.
+- Finalní `FAIL` spustí automatickou opravu a opakovanou kontrolu nejvýše třikrát po prvním FAIL.
 - PROMPTER zahájí přípravu coveru pouze po finalním `PASS`.
 
 ## Konec session
@@ -79,3 +79,6 @@ Hlavní projekt nenabízí tuning ani další menu. Tuning bude samostatný budo
 - Žádné kolo nesmí vynechat PROMPTER ani závěrečného KRITIKA.
 - Příprava coveru se nesmí spustit před finalním `PASS`.
 - Po dokončení se nesmí otevřít tuningové nebo číslované rozhodovací menu.
+
+## ET - bounded final gate
+After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.
