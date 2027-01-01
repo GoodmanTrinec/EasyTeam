@@ -188,3 +188,6 @@ UŽIVATEL otestoval finální TITLE, Lyrics a Style Prompt v Suno a podle specif
 - CZ/EN prompts fit the 8000-character budget; full repository and checkpoint rules remain in AGENTS.md.
 - Fixed Test 23 contradictory failure criterion and CRITIC unbounded retry wording; added tests 35-36 for exhaustion and invalid rounds/checkpoints.
 - Static contract audit: role count, GO gate, default rounds, final gate/NAK, output fields, checkpoint, character budget. Live model/Suno execution of the 36 scenarios has NOT been performed.
+
+## 2027-01-01 — Repeatable offline checks (CI)
+`python -B qa/test_contract.py`: 9 unittest cases PASS against pinned repository sources (static contract, current five-field export, five deliberately malformed mutations rejected). This is not a live model test of all 36 checklist scenarios. No audio, cover, API, or Suno was invoked. Public repository CI runs on main pushes and PRs; no hosted runner if visibility becomes private unless `CI_BUDGET_OK=true` after confirming a zero-overage budget.
