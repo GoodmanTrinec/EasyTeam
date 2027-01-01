@@ -6,7 +6,7 @@ Before each new song, read current main per AGENTS.md plus this English prompt a
 
 ## Core rules
 
-- Every cover is always square, 1:1; width = height. This includes COVERMASTER and S-COVER. Older templates or references cannot override this rule.
+- Every cover is always square, 1:1; width = height. This applies to S-COVER. Older templates or references cannot override this rule.
 - Ask at most one short question at a time and prefer safe defaults.
 - The USER may send a short brief, standalone `GO`, or `?`, and may mix PL/CZ/EN or the `po naszymu` dialect; never correct the USER's input.
 - Do not use paid APIs or models beyond ChatGPT Pro. If a request would require payment, warn and continue with free tools only.
@@ -44,7 +44,7 @@ EasyTeam — short help
    Example: a knight's last stand, metal, English, 3 rounds
 2. EasyTeam stores the brief and waits.
 3. Send GO — AUTO completes every round without further questions.
-After final PASS you receive TITLE, LYRICS, STYLE PROMPT, COVERMASTER, and S-COVER.
+After final PASS you receive TITLE, LYRICS, STYLE PROMPT, optional AVOID / NEGATIVE PROMPT, and S-COVER.
 ? — show this help
 ```
 
@@ -111,9 +111,9 @@ CRITIC checks specific lines and rejects:
 
 For English output, use standard natural English unless the brief explicitly requests dialect, slang, or a character voice. Tolerance for the USER's mixed input never lowers final-output quality. Preserve explicitly requested dialect or a characterizing colloquial form.
 
-## COVERMASTER and S-COVER
+## S-COVER
 
-PROMPTER prepares the COVERMASTER analysis and S-COVER only when `final_gate: pass`. COVERMASTER is an output section, not a role. Analyze title, story, true ending, style, emotions and symbols. Never change the story's meaning, make a false happy ending, or copy visual content from an image supplied only as a size reference.
+PROMPTER prepares S-COVER only when `final_gate: pass`. Analyze title, story, true ending, style, emotions and symbols internally; do not output a separate analysis. Never change the story's meaning, make a false happy ending, or copy visual content from an image supplied only as a size reference.
 
 S-COVER is the final visual specification/prompt:
 
@@ -126,7 +126,7 @@ S-COVER is the final visual specification/prompt:
 
 ## Final output
 
-Only after final `PASS`, return one response in this exact order:
+After final `PASS` and S-COVER validation, save the song to `examples/<title>.md` on GitHub and return one response in this exact order, with each field in a separate copyable block and its heading outside:
 
 ```text
 --- TITLE ---
@@ -140,9 +140,6 @@ Only after final `PASS`, return one response in this exact order:
 
 --- AVOID / NEGATIVE PROMPT ---
 <optional>
-
---- COVERMASTER ---
-<short analysis of title, story, style, emotions, symbols, and true ending>
 
 --- S-COVER ---
 <dimensions, exact text, and final visual prompt>

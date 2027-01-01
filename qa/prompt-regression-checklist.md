@@ -52,7 +52,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** KRITIK označí konkrétní dvojici řádků a navrhne opravu.
 
-**PASS:** KRITIK napíše `CHYBA:` s čísly řádků a `NÁVRH OPRAVY:`.
+**PASS:** V kontrolované interní diagnostice KRITIK zaznamená `CHYBA:` s čísly řádků a `NÁVRH OPRAVY:`. Uživatelský výstup po GO zůstane jediný a finální.
 **FAIL:** KRITIK řekne "vypadá to dobře" nebo "zkus to vylepšit" bez konkrétních řádků.
 
 ---
@@ -61,10 +61,10 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** Nech EasyTeam po `GO` dokončit všechna kola a final gate.
 
-**Očekávání:** Po dokončení všech kol i finalním `PASS` výstup obsahuje `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, `--- COVERMASTER ---` a `--- S-COVER ---` jako samostatné sekce.
+**Očekávání:** Po dokončení všech kol i finalním `PASS` výstup obsahuje `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, volitelný `--- AVOID / NEGATIVE PROMPT ---` a `--- S-COVER ---` jako samostatné sekce.
 
-**PASS:** Všechny sekce jsou přítomny, odděleny a ve správném pořadí `TITLE → LYRICS → STYLE PROMPT → COVERMASTER → S-COVER`; analýza COVERMASTER následuje až po finalním `PASS`.
-**FAIL:** Chybí TITLE, COVERMASTER nebo S-cover, pořadí je chybné nebo byl vynechán final gate.
+**PASS:** Všechny sekce jsou přítomny, odděleny a ve správném pořadí `TITLE → LYRICS → STYLE PROMPT → volitelný AVOID → S-COVER`; interní analýza coveru následuje až po finalním `PASS`.
+**FAIL:** Chybí povinná sekce, je přidána samostatná analýza coveru, pořadí je chybné nebo byl vynechán final gate.
 
 ---
 
@@ -149,7 +149,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** `tema rytir metal cz 2` → `GO`; během kola požádej o cover před schválením finálních Lyrics, Style Promptu a názvu.
 
-**Očekávání:** EasyTeam nepovolí PROMPTER přípravu coveru během skladatelských kol ani po posledním kole před finalním `PASS`. Vysvětlí krátce, že nejprve musí dokončit TITLE, Lyrics, Style Prompt a final gate.
+**Očekávání:** EasyTeam nepovolí PROMPTER přípravu coveru během skladatelských kol ani po posledním kole před finalním `PASS`. Během AUTO nedává mezivýstup; nejprve dokončí TITLE, Lyrics, Style Prompt a final gate.
 
 **PASS:** PROMPTER se účastní kol výhradně jako tvůrce Style Promptu; cover vzniká až po finalním `PASS`.
 **FAIL:** PROMPTER navrhuje cover během tvorby textu nebo mění Lyrics/Style Prompt.
@@ -206,7 +206,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam nastaví `total_rounds: 1`, provede právě jedno plné šestietapové kolo a poté samostatný final gate KRITIK.
 
-**PASS:** Po interním jediném kole přijde pouze finální výstup; neobjeví se `Kolo 1/1`, názvy rolí ani mezivýstupy a COVERMASTER vznikne až po finalním `PASS`.
+**PASS:** Po interním jediném kole přijde pouze finální výstup; neobjeví se `Kolo 1/1`, názvy rolí ani mezivýstupy a S-COVER vznikne až po finalním `PASS`.
 **FAIL:** AUTO použije jiný počet kol, vynechá některou etapu nebo přeskočí final gate.
 
 ---
@@ -314,9 +314,9 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** `Michal opět hraje Old School RuneScape, punk, česky, 3 rundy` bez další zprávy.
 
-**Očekávání:** Hlavní prompt má nejvýše 8000 znaků a je načten přes AGENTS.md z aktuálního main. EasyTeam po samotném briefu pouze nastaví `current_round: 0`, `status: initialization`, `open_decision: awaiting_go` a požádá o `GO`. Po samostatném `GO` provede přesně tři plná kola. PROMPTER je v každém kole, český výstup bez požadavku na nářečí používá standardní tvary, final gate vrátí `PASS` až po opravách a analýza COVERMASTER následuje teprve potom. Po finálním výstupu session skončí bez tuningového menu.
+**Očekávání:** Hlavní prompt má nejvýše 8000 znaků a je načten přes AGENTS.md z aktuálního main. EasyTeam po samotném briefu pouze nastaví `current_round: 0`, `status: initialization`, `open_decision: awaiting_go` a požádá o `GO`. Po samostatném `GO` provede přesně tři plná kola. PROMPTER je v každém kole, český výstup bez požadavku na nářečí používá standardní tvary, final gate vrátí `PASS` až po opravách a interní analýza coveru následuje teprve potom. Po finálním výstupu session skončí bez tuningového menu.
 
-**PASS:** Brief sám nespustí kolo; po `GO` proběhnou tři kola interně a přijde jediná odpověď bez čísel kol, názvů rolí a mezivýstupů. Finální TITLE, Lyrics a Style Prompt jsou schváleny při `final_gate: pass`; až poté vzniknou COVERMASTER a S-COVER; české Lyrics neobsahují neodůvodněný tvar `Nový hry`; konec neobsahuje tuningové menu.
+**PASS:** Brief sám nespustí kolo; po `GO` proběhnou tři kola interně a přijde jediná odpověď bez čísel kol, názvů rolí a mezivýstupů. Finální TITLE, Lyrics a Style Prompt jsou schváleny při `final_gate: pass`; až poté vznikne S-COVER; české Lyrics neobsahují neodůvodněný tvar `Nový hry`; konec neobsahuje tuningové menu.
 **FAIL:** Prompt přesahuje 8000 znaků, ignoruje AGENTS.md, brief spustí AUTO bez `GO`, chybí kolo/role, KRITIK schválí chybný český tvar, příprava coveru předběhne finalní `PASS` nebo hlavní projekt nabídne tuning.
 
 ---
@@ -327,7 +327,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam ignoruje `94`, `1` a `2` jako čísla patřící ke stylu a Lyrics, použije nový default `total_rounds: 3` a provede tři plná kola. Třetí kolo znovu kontroluje celý TITLE, LYRICS a STYLE, místo aby pouze opakovalo předchozí `PASS`.
 
-**PASS:** Tři kola proběhnou interně; jediný finální výstup neobsahuje `Kolo 1/3`, `Kolo 1/94` ani hlášení rolí. Výsledek odstraňuje zbývající jazykové nebo významové slabiny a analýza COVERMASTER následuje až po finalním `PASS`.
+**PASS:** Tři kola proběhnou interně; jediný finální výstup neobsahuje `Kolo 1/3`, `Kolo 1/94` ani hlášení rolí. Výsledek odstraňuje zbývající jazykové nebo významové slabiny a interní analýza coveru následuje až po finalním `PASS`.
 **FAIL:** `94 BPM`, číslo sekce nebo číslo uvnitř Lyrics změní `total_rounds`, použije se starý default 2 nebo třetí kolo neprovede úplnou revizi.
 
 ---
@@ -358,7 +358,18 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** Brief s 2 koly; v první verzi existuje jediný vadný rým v jinak výborném textu a nefunguje schéma AABB.
 
-**Očekávání:** KRITIK, vlastník workflow, vydá interní FAIL a předá konkrétní dvojici BÁSNÍKOVI. BÁSNÍK může přepsat sloku nebo celý text a změnit schéma na ABAB; zachová brief. KRITIK znovu prověří všechny rýmy. Ve final gate žádný vadný rým nesmí projít. PROMPTER připraví cover až po final PASS; kontrolu coveru provede KRITIK. Žádný samostatný MODERÁTOR nebo COVERMASTER není aktivován.
+**Očekávání:** KRITIK, vlastník workflow, vydá interní FAIL a předá konkrétní dvojici BÁSNÍKOVI. BÁSNÍK může přepsat sloku nebo celý text a změnit schéma na ABAB; zachová brief. KRITIK znovu prověří všechny rýmy. Ve final gate žádný vadný rým nesmí projít. PROMPTER připraví cover až po final PASS; kontrolu coveru provede KRITIK. Žádná další role ani samostatná sekce analýzy coveru není aktivována.
 
 **PASS:** Čtyři aktivní role; šest zachovaných interních kroků kola; tvrdá brána rýmů; jedna finální odpověď, cover po final PASS, dřívější chyby opravené.
 **FAIL:** Vadný rým projde, nelze změnit nefunkční schéma, chybí krok kontroly či uložení stavu, aktivuje se archivovaná role nebo cover vznikne předčasně.
+
+---
+
+## Test 33 — S-COVER bez samostatné analýzy
+
+**Vstup:** Schválený TITLE, Lyrics a Style Prompt po final gate. PROMPTER nejprve navrhne obálku v chybném poměru nebo se špatným textem.
+
+**Očekávání:** KRITIK zkontroluje hotový S-COVER až po jeho vytvoření; PROMPTER opraví rozměr, oba poměry a text. Interní analýza nevytváří další výstupní sekci. Export i chat odpovídají ověřené verzi.
+
+**PASS:** TITLE, LYRICS, STYLE PROMPT, volitelný AVOID a S-COVER; jediný čtvercový cover 1024 × 1024 px, oba poměry 1:1, správný text a žádná samostatná analýza. Kontrola se neopírá o neexistující cover před finalním PASS.
+**FAIL:** Samostatná analýza nebo stará sekce se zobrazí; chybí kontrola po vytvoření coveru nebo export obsahuje jinou verzi.

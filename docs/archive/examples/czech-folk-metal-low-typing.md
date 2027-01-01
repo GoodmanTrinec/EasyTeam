@@ -1,3 +1,5 @@
+> HISTORICKÁ UKÁZKA — zachována pro historii, neplatí jako aktuální workflow ani jako důkaz současného PASS.
+
 # Example: Czech folk metal — AUTO se 3 plnými koly
 
 Interní diagnostický transcript ukazuje logiku tří kol. V aktuálním uživatelském režimu se tato část nezobrazuje; po `GO` je viditelný pouze finální výstup uvedený na konci.

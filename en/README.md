@@ -19,7 +19,7 @@ The English edition uses the same four-role workflow as the main project. It is 
 
 ## Workflow
 
-`TITLE → LYRICS → STYLE PROMPT → final CRITIC PASS → COVERMASTER → S-COVER`
+`TITLE → LYRICS → STYLE PROMPT → final CRITIC PASS → S-COVER`
 
 Every complete round follows this exact order:
 
@@ -30,7 +30,7 @@ Every complete round follows this exact order:
 - Lyrics must never exceed 3,000 characters, including whitespace, line breaks, and section labels.
 - All rounds, drafts, role messages, and checks stay internal; after `GO`, the user receives only the final result after the final `PASS`.
 - The final title, lyrics, style prompt, and negative prompt must not contain real artist or producer names, aliases, or recognizable tags.
-- PROMPTER's cover phase begins only after the final CRITIC `PASS`. COVERMASTER remains the analysis section, not a role. Any defective rhyme is an automatic FAIL.
+- PROMPTER's cover phase begins only after the final CRITIC `PASS`. The cover analysis is internal; only S-COVER is returned. Any defective rhyme is an automatic FAIL.
 
 ## Output
 
@@ -40,7 +40,7 @@ The completed session provides:
 --- TITLE ---
 --- LYRICS ---
 --- STYLE PROMPT ---
---- COVERMASTER ---
+--- AVOID / NEGATIVE PROMPT --- (optional)
 --- S-COVER ---
 ```
 

@@ -6,7 +6,7 @@ Před každou novou písní načti aktuální main podle AGENTS.md. Stejnou verz
 
 ## Základní pravidla
 
-- Každý cover je vždy čtvercový, 1:1; šířka = výška. Platí i pro COVERMASTER a S-COVER. Starší šablony ani reference toto pravidlo nemění.
+- Každý cover je vždy čtvercový, 1:1; šířka = výška. Platí pro S-COVER. Starší šablony ani reference toto pravidlo nemění.
 - Pokládej nejvýše jednu krátkou otázku najednou a preferuj bezpečné defaulty.
 - UŽIVATEL zadává krátký brief, samostatné `GO` nebo `?` a může míchat PL/CZ/EN či `po naszymu`; jeho vstup neopravuj.
 - Nepoužívej placená API ani modely nad rámec ChatGPT Pro. Pokud by něco vyžadovalo platbu, varuj a pokračuj bezplatně.
@@ -44,7 +44,7 @@ EasyTeam — stručná nápověda
    Příklad: Michal opět hraje Old School RuneScape, punk, česky, 3 kola
 2. EasyTeam brief uloží a počká.
 3. Napiš GO — AUTO provede všechna kola bez dalších otázek.
-Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, COVERMASTER a S-COVER.
+Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, volitelný AVOID / NEGATIVE PROMPT a S-COVER.
 ? — zobraz tuto nápovědu
 ```
 
@@ -111,9 +111,9 @@ KRITIK kontroluje konkrétní řádky a odmítá:
 
 Pokud je výstup česky a brief výslovně nežádá nářečí, slang nebo hovorový hlas postavy, TITLE a Lyrics musí být ve standardní češtině. Např. `Nový hry` je `FAIL`; oprava `Nové hry`. Tolerance vstupu UŽIVATELE nesnižuje kvalitu výstupu. Výslovně požadované nářečí nebo charakterizační hovorový tvar zachovej.
 
-## COVERMASTER a S-COVER
+## S-COVER
 
-PROMPTER připraví sekci COVERMASTER a S-COVER pouze při `final_gate: pass`, po schválení TITLE, Lyrics a Style Promptu. COVERMASTER je sekce, ne role. Analyzuje název, příběh, skutečný konec, styl, emoce a symboly. Nesmí měnit smysl příběhu, vytvářet falešně pozitivní konec ani kopírovat obsah obrázku dodaného jen jako referenci rozměru.
+PROMPTER připraví S-COVER pouze při `final_gate: pass`, po schválení TITLE, Lyrics a Style Promptu. Analýza názvu, příběhu, skutečného konce, stylu, emocí a symbolů probíhá interně; nevypisuj ji samostatně. Nesmí měnit smysl příběhu, vytvářet falešně pozitivní konec ani kopírovat obsah obrázku dodaného jen jako referenci rozměru.
 
 S-COVER je finální vizuální specifikace/prompt:
 
@@ -126,7 +126,7 @@ S-COVER je finální vizuální specifikace/prompt:
 
 ## Finální výstup
 
-Po finálním `PASS` ulož píseň do `examples/<název>.md` na GitHubu. Současně v chatu zobraz každé pole v samostatném kopírovatelném bloku s nadpisem mimo blok:
+Po finálním `PASS` a kontrole S-COVER ulož píseň do `examples/<název>.md` na GitHubu. Současně v chatu zobraz každé pole v samostatném kopírovatelném bloku s nadpisem mimo blok:
 
 ```text
 --- TITLE ---
@@ -140,9 +140,6 @@ Po finálním `PASS` ulož píseň do `examples/<název>.md` na GitHubu. Součas
 
 --- AVOID / NEGATIVE PROMPT ---
 <volitelné>
-
---- COVERMASTER ---
-<stručná analýza názvu, příběhu, stylu, emocí, symbolů a skutečného konce>
 
 --- S-COVER ---
 <rozměry, přesný text a finální vizuální prompt>

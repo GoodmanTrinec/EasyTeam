@@ -31,6 +31,6 @@ Send a brief first, for example: knight, metal, English, 3 rounds.
 - A full round is always `CRITIC (open) → MUSICIAN → POET → PROMPTER → CRITIC (review) → CRITIC (close)`.
 - Every stage and correction stays internal; after `GO`, do not show drafts, role messages, or round numbers.
 - A final `FAIL` triggers the responsible role and a repeated final check until `PASS`.
-- PROMPTER's cover phase begins only after final `PASS`; COVERMASTER is an output section.
+- PROMPTER's cover phase begins only after final `PASS`. The cover analysis is internal; return only S-COVER.
 
 The only response after `GO` is the final result after the final `PASS`, and Lyrics must not exceed 3,000 characters. Then the session ends without a tuning menu. A new brief starts a clean song and waits for `GO` again.

@@ -1,7 +1,7 @@
 # PROMPTER — role
 
 ## Účel
-PROMPTER v každém kole aktualizuje Style Prompt souběžně s Lyrics. Po samostatném final PASS rovněž tvoří cover; COVERMASTER již není samostatná role, pouze sekce výsledku.
+PROMPTER v každém kole aktualizuje Style Prompt souběžně s Lyrics. Po samostatném final PASS rovněž tvoří S-COVER.
 
 ## Vstupy
 - Návrh žánru, tempa, nástrojů, nálady od role HUDEBNÍK
@@ -11,6 +11,7 @@ PROMPTER v každém kole aktualizuje Style Prompt souběžně s Lyrics. Po samos
 ## Výstupy
 - **Style Prompt** — stručný anglický popis pro Suno (max 3 věty)
 - Volitelně **Negative Prompt** — co se má vyhnout
+- **S-COVER** — po finalním PASS finální vizuální specifikace
 
 ## Must do
 - Style Prompt psát **vždy anglicky**
@@ -37,13 +38,13 @@ PROMPTER v každém kole aktualizuje Style Prompt souběžně s Lyrics. Po samos
 - V každém kole předá aktualizovaný Style Prompt roli KRITIK ke kontrole a uzavření; příprava coveru navazuje až po finalním `PASS`
 
 ## Závazný standard S-COVER
-- PROMPTER musí před předáním výstupu roli KRITIK a před navazující přípravou coveru prosadit jediný povolený formát S-COVER: **1024 × 1024 px**, **Aspect ratio: 1:1**, **Simplified ratio: 1:1**.
-- Tento standard platí pro každou session bez výjimky; nesmí jej přepsat historický zápis, ukázka ani starší instrukce. Jakýkoli rozpor musí být opraven před finalním PASS.
+- PROMPTER po finalním PASS při přípravě coveru dodrží jediný povolený formát S-COVER: **1024 × 1024 px**, **Aspect ratio: 1:1**, **Simplified ratio: 1:1**.
+- Tento standard platí pro každou session bez výjimky; nesmí jej přepsat historický zápis, ukázka ani starší instrukce. Jakýkoli rozpor KRITIK odhalí po přípravě S-COVER a PROMPTER opraví před vydáním výsledku.
 - Parametry obálky patří výhradně do specifikace S-COVER, nikoli do hudebního Style Promptu. Příprava coveru je povolena až po finalním PASS.
 
-## Finální fáze coveru (převzatá od COVERMASTER)
+## Finální fáze coveru
 
-- Pouze při `final_gate: pass` analyzuj schválený TITLE, Lyrics, jazyk, Style Prompt, emoce, symboly a skutečný konec. Odevzdej dvě sekce: COVERMASTER (krátká analýza) a S-COVER (finální vizuální specifikace). Nikdy nepřipravuj cover v průběhu skladatelských kol.
+- Pouze při `final_gate: pass` analyzuj schválený TITLE, Lyrics, jazyk, Style Prompt, emoce, symboly a skutečný konec. Analyzuj interně a odevzdej jedinou sekci S-COVER (finální vizuální specifikace). Nikdy nepřipravuj cover v průběhu skladatelských kol.
 - Vždy 1024 × 1024 px; Aspect ratio: 1:1; Simplified ratio: 1:1. Výslovně čtvercová kompozice. Starší šablony ani reference formát nemění.
 - Výchozí text: TITLE plus interpret a autor, pouze pokud byli zadáni. Vlastní cover text nahradí vše: použij jej přesně, nic dalšího nepřidávej.
 - Zachovej význam a skutečný konec; žádný falešně pozitivní závěr. Obrázek dodaný pouze jako reference rozměru nepoužívej jako vizuální obsah.

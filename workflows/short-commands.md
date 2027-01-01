@@ -40,7 +40,7 @@ EasyTeam — stručná nápověda
    Příklad: Michal opět hraje Old School RuneScape, punk, česky, 3 kola
 2. EasyTeam brief uloží a počká.
 3. Napiš GO — AUTO provede všechna kola bez dalších otázek.
-Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, COVERMASTER a S-COVER.
+Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, volitelný AVOID / NEGATIVE PROMPT a S-COVER.
 ? — zobraz tuto nápovědu
 ```
 

@@ -137,3 +137,19 @@ UŽIVATEL otestoval finální TITLE, Lyrics a Style Prompt v Suno a podle specif
 - Historické výsledky výše platí pro původní formát.
 - Nové očekávání: 1024 × 1024 px, poměr 1:1, zjednodušený poměr 1:1.
 - Nový live test: dosud neproveden.
+
+---
+
+## 2027-01-01 — Statický audit po konsolidaci a odstranění extra sekce coveru
+
+**Výsledek: 22/22 PASS (statické kontroly dokumentace, nikoli živý test AUTO).**
+
+- 4 role AI, 6 funkčních kroků, shodné povinné a volitelné výstupní sekce CZ/EN, shodná česká nápověda v promptu a workflow: PASS.
+- Délka hlavních promptů: CZ 7860, EN 7988 znaků (oba ≤8000): PASS.
+- Samostatné GO, výchozí 3 kola, tvrdá brána rýmů, možnost přepracování schématu/textu, 3000 znaků, anglický styl do 3 vět, kontrola artist tagů: PASS.
+- Oddělený final gate, cover až po PASS, žádné mezivýstupy, 1024 × 1024 px a oba poměry 1:1, přesný vlastní text, kontrola hotového coveru před exportem, zápis na GitHub a žádný tuning: PASS.
+- 18 aktivních dokumentů prohledáno na odkazy na vyřazené role/sekce; 0 výskytů. Historické písně, archivy a deníky nejsou normativní.
+
+**Zjištěné a opravené rozpory:** kontrola neexistujícího coveru před final gate, zobrazování diagnostiky během AUTO v testu, zastaralé příklady a chybné příklady rýmů/gramatiky v rubrice, chybějící export v anglickém promptu. Přidán test 33.
+
+**Živý test v novém chatu:** neproveden; kontrolní checklist je připraven, ale skutečné chování modelu a výsledek Suno nejsou tímto auditem ověřeny.

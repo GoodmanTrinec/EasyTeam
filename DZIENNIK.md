@@ -296,3 +296,10 @@ Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptanc
 - KRYTYK przejął prowadzenie rund od MODERATORA; PROMPTER przejął przygotowanie okładki od COVERMASTER.
 - Zachowano sześć etapów rundy, osobny final gate, twardą bramkę rymów, końcową kontrolę okładki, limit 3000 znaków i format 1024 × 1024, 1:1. Zachowano wszystkie sekcje końcowe.
 - Zaktualizowano AGENTS.md, główne prompty CZ/EN, aktywne role, workflow, dokumentację i listę testów regresyjnych. Dawne definicje ról zachowano w archiwum. Test praktyczny AUTO pozostaje do wykonania.
+
+## 2027-01-01 — Usunięcie osobnej sekcji analizy okładki i audyt
+
+- PROMPTER analizuje okładkę wewnętrznie i zwraca jedynie S-COVER po finalnym PASS. Kontrola gotowej specyfikacji przez KRYTYKA następuje po jej utworzeniu, przed eksportem.
+- Ujednolicono instrukcje CZ/EN, aktywne role, workflow, dokumentację i kryteria QA. Dwa wcześniejsze przykłady diagnostyczne zarchiwizowano; wcześniejsze piosenki i historyczne wyniki testów zachowano.
+- Dodano test regresyjny 33 i poprawiono sprzeczne przykłady QA. Pełny test generowania AUTO pozostaje do wykonania.
+- Wynik audytu statycznego: 22/22 warunków PASS, skan 18 aktywnych dokumentów — zero odwołań do wycofanych ról/sekcji. Brak deklaracji zaliczenia testu live.

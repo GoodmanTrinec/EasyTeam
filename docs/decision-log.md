@@ -163,3 +163,9 @@ Tento deník zaznamenává klíčová rozhodnutí o směřování EasyTeam proje
 **Rozhodnutí:** KRITIK přebírá řízení workflow od MODERÁTOR; PROMPTER přebírá finální cover od COVERMASTER. Aktivní role jsou KRITIK, HUDEBNÍK, BÁSNÍK a PROMPTER, UŽIVATEL je pouze rozhraní.
 
 **Dopad:** Každé kolo zachová šest funkčních etap (KRITIK otevření → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK kontrola → KRITIK uzavření). Samostatný final gate zůstává povinný; cover připraví PROMPTER až po PASS a KRITIK zkontroluje jeho specifikaci. Výstupní sekce COVERMASTER a S-COVER zůstávají. Historické role se archivují; staré příklady a testovací výsledky jsou historické. Počet kol, pravidlo GO, limit 3000 znaků, hlavní brána rýmů, 1:1, jediný finální výstup a ostatní pravidla se nemění.
+
+### 2027-01-01 — Jediná finální sekce S-COVER
+
+**Rozhodnutí:** Zrušena i samostatná sekce COVERMASTER; PROMPTER provede analýzu interně a vrací pouze S-COVER. Povinné sekce jsou TITLE, LYRICS, STYLE PROMPT a S-COVER (volitelně AVOID / NEGATIVE PROMPT).
+
+**Dopad:** Čtyři aktivní role, šest interních etap, samostatný final gate, tvrdá brána rýmů, 3000 znaků a 1:1 zůstávají. KRITIK prověřuje hotový S-COVER až po jeho vytvoření. Staré diagnostické příklady se archivují, dřívější písně a záznamy zůstávají historické.

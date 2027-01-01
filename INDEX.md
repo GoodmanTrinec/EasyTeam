@@ -17,7 +17,7 @@ Anglická lokalizace: [en/README.md](en/README.md).
 | prompts/roles/ | Čtyři role AI (KRITIK, BÁSNÍK, HUDEBNÍK, PROMPTER) a rozhraní UŽIVATEL |
 | docs/archive/roles/ | Historické neaktivní role |
 | workflows/ | Protokoly a pravidla interakce |
-| examples/ | Ukázkové session s minimálním psaním |
+| examples/ | Hotové historické skladby a aktuální ukázka GET STARTED (`empty-go-recovery.md`) |
 | qa/ | Kritéria kvality, regresní checklisty |
 | docs/ | Dokumentace workflow s ChatGPT a GitHubem |
 
@@ -40,7 +40,7 @@ Anglická lokalizace: [en/README.md](en/README.md).
 - Stav obsahuje `current_title`, `current_lyrics` a `current_style`; TITLE vznikne nejpozději v prvním kole a sleduje změny příběhu.
 - Po všech kolech následuje samostatný final gate KRITIK; PROMPTER připravuje cover pouze po `PASS`.
 - Lyrics mají tvrdý limit 3000 znaků včetně mezer, odřádkování a značek; před `PASS` se současně kontrolují jména, aliasy a tagy skutečných umělců či producentů.
-- Výstupem je vždy **TITLE → Lyrics → Style Prompt → COVERMASTER → S-cover**.
+- Výstupem je vždy **TITLE → Lyrics → Style Prompt → volitelný Avoid → S-COVER**.
 - S-cover používá přesnou velikost **1024 × 1024 px**, poměr **1:1** a zjednodušený poměr **1:1**.
 - Vstup toleruje mix PL/CZ/EN a nářečí po naszymu.
 - Český výstup je standardní čeština, pokud brief výslovně nepožaduje nářečí nebo hovorový styl.
@@ -56,8 +56,8 @@ Anglická lokalizace: [en/README.md](en/README.md).
 - prompts/roles/critic.md — role KRITIK
 - prompts/roles/user.md — role UŽIVATEL
 - workflows/short-commands.md — protokol krátkých příkazů
-- examples/czech-folk-metal-low-typing.md — ukázka low-typing session
-- examples/pop-ballad-auto.md — ukázka plného AUTO bez mezikroků
+- docs/archive/examples/czech-folk-metal-low-typing.md — historická ukázka (neaktivní)
+- docs/archive/examples/pop-ballad-auto.md — historická ukázka (neaktivní)
 - examples/empty-go-recovery.md — ukázka `GO` bez briefu
 - qa/critic-rubric.md — kritéria hodnocení kvality
 - qa/prompt-regression-checklist.md — regresní checklist

@@ -16,16 +16,16 @@ Proto se práce rozdělila mezi několik specializovaných rolí:
 - **BÁSNÍK** píše text a soustředí se na rýmy, rytmus, emoce a zpěvnost.
 - **PROMPTER** připravuje hudební zadání pro Suno a po finalním PASS finální cover.
 - **KRITIK** řídí workflow, kontroluje rýmy, rytmus, zpěvnost a gramatiku a rozhoduje o PASS/FAIL.
-- Od 2027-01-01 KRITIK převzal vedení kol od dřívějšího MODERÁTOR a PROMPTER převzal finální cover od COVERMASTER. Aktivní jsou čtyři role AI; UŽIVATEL není role AI.
+- Aktivní jsou čtyři role AI; UŽIVATEL není role AI.
 - **UŽIVATEL** určuje téma, počet kol, jazyk, styl, název a konečný směr skladby.
 
-Tak vznikl systém tvůrčích kol. Každé plné kolo má přesně šest etap: KRITIK otevře kolo a shrne TITLE, LYRICS a STYLE; HUDEBNÍK předá hudební doporučení; BÁSNÍK aktualizuje celý text i pracovní název; PROMPTER aktualizuje anglický Style Prompt; KRITIK vrátí `PASS` nebo konkrétní `FAIL`; KRITIK sloučí změny a uloží nový stav. PROMPTER připraví analýzu COVERMASTER a S-COVER až po samostatném final gate KRITIK s výsledkem `PASS`.
+Tak vznikl systém tvůrčích kol. Každé plné kolo má přesně šest etap: KRITIK otevře kolo a shrne TITLE, LYRICS a STYLE; HUDEBNÍK předá hudební doporučení; BÁSNÍK aktualizuje celý text i pracovní název; PROMPTER aktualizuje anglický Style Prompt; KRITIK vrátí `PASS` nebo konkrétní `FAIL`; KRITIK sloučí změny a uloží nový stav. PROMPTER interně analyzuje cover a připraví S-COVER až po samostatném final gate KRITIK s výsledkem `PASS`.
 
 Všechny etapy, pracovní verze i kontroly probíhají interně. Po `GO` EasyTeam nezobrazuje mezivýstupy, průběh kol ani hlášení rolí; UŽIVATEL dostane pouze finální výsledek po finalním `PASS`.
 
 Finální workflow je:
 
-**TITLE → LYRICS → STYLE PROMPT → final KRITIK PASS → COVERMASTER → S-COVER**
+**TITLE → LYRICS → STYLE PROMPT → final KRITIK PASS → S-COVER**
 
 ## AUTO a počet kol
 
@@ -124,7 +124,7 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 - Gramatika a správné tvary slov mají stejnou váhu jako samotný rým.
 - Text a hudební styl se odevzdávají odděleně.
 - PROMPTER připravuje cover až po dokončení všech kol a finalním `PASS` pro TITLE, Lyrics, Style Prompt a požadavky briefu.
-- Finální výstup musí obsahovat **TITLE**, čisté **Lyrics**, samostatný **Style Prompt**, sekci **COVERMASTER** a finální **S-cover**.
+- Finální výstup musí obsahovat **TITLE**, čisté **Lyrics**, samostatný **Style Prompt**, volitelný **Avoid / Negative Prompt** a finální **S-COVER**.
 - Finální výstup je jedinou odpovědí po `GO`; pracovní verze, role, kola, `PASS` a `FAIL` se UŽIVATELI nezobrazují.
 - UŽIVATEL má konečné slovo a určuje směr skladby.
 
@@ -139,7 +139,7 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 
 3. EasyTeam pouze potvrdí brief a počká. Poté napiš `GO` pro AUTO režim.
 4. AUTO provede všechna 3 plná kola bez dotazů mezi koly.
-5. Po finalním `PASS` dostaneš `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, `--- COVERMASTER ---` a `--- S-COVER ---`.
+5. Po finalním `PASS` dostaneš `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, volitelný `--- AVOID / NEGATIVE PROMPT ---` a `--- S-COVER ---`.
 
 ## Struktura projektu
 
@@ -152,7 +152,7 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 | `prompts/roles/prompter.md` | Role PROMPTER — Style Prompt a finální cover |
 | `prompts/roles/critic.md` | Role KRITIK — kontrola a řízení workflow |
 | `prompts/roles/user.md` | Rozhraní UŽIVATEL (není role AI) |
-| `docs/archive/roles/` | Historické MODERÁTOR a COVERMASTER (neaktivní) |
+| `docs/archive/` | Historické neaktivní role a diagnostické ukázky |
 | `workflows/short-commands.md` | Protokol hlavních příkazů (`GO`, `?`) |
 | `examples/*.md` | Ukázkové session |
 | `qa/critic-rubric.md` | Kritéria hodnocení kvality |
@@ -184,7 +184,7 @@ Po finalním výstupu session končí. Hlavní EasyTeam neobsahuje tuning; ten b
 - [KRITIK rubric](qa/critic-rubric.md)
 - [Regresní checklist](qa/prompt-regression-checklist.md)
 - [Výsledky regresních testů](qa/regression-test-results.md)
-- [Ukázkové session](examples/czech-folk-metal-low-typing.md)
+- [Historická ukázka — neaktivní](docs/archive/examples/czech-folk-metal-low-typing.md)
 - [GitHub workflow](docs/github-workflow.md)
 - [Rozhodovací deník](docs/decision-log.md)
 - [Dziennik projektu](DZIENNIK.md)

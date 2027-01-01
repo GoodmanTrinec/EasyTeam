@@ -1,3 +1,5 @@
+> HISTORICKÁ UKÁZKA — zachována pro historii, neplatí jako aktuální workflow ani jako důkaz současného PASS.
+
 # Example: Pop ballad — plné AUTO po `GO`
 
 Interní diagnostický transcript ukazuje, jak krátký brief čeká na `GO` a potom AUTO provede dvě plná kola. V aktuálním uživatelském režimu se průběh kol nezobrazuje; viditelný je pouze finální výstup.

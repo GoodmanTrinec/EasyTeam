@@ -1,7 +1,7 @@
 # KRITIK Rubric — hodnoticí kritéria kvality písně
 
 Tento rubric definuje, jak KRITIK v každém kole a v samostatném final gate hodnotí TITLE, Lyrics, Style Prompt, požadavky briefu a připravenost vstupů pro finální cover.
-Každá kategorie obsahuje **PASS** a **FAIL** příklady. Při chybě KRITIK musí vždy uvést odpovědnou roli, konkrétní řádky nebo pole a způsob opravy.
+Každá kategorie obsahuje příklady pro dané kritérium, nikoli schválení celého textu. Při chybě KRITIK interně uvede odpovědnou roli, konkrétní řádky nebo pole a způsob opravy. Po GO se diagnostika nezobrazuje.
 
 Výsledek kontroly je jednoznačný:
 
@@ -23,7 +23,7 @@ Výsledek kontroly je jednoznačný:
 
 **KRITIK musí:** Označit konkrétní dvojici řádků, např.:
 > CHYBA: řádky 3-4 "drakem / takým" — násilný rým, pouze koncovka -em/-ým bez zvukové shody
-> NÁVRH OPRAVY: "Rytíř bojoval s drakem / Posledním statečným krokem"
+> NÁVRH OPRAVY: přepsat celý pár s přirozeným čistým rýmem, např. „V údolí se zvedá dým / Rytíř v sedle mizí s ním“.
 
 ---
 
@@ -33,7 +33,7 @@ Výsledek kontroly je jednoznačný:
 - `"Vítr válí suché listí / Cesta před námi se čistí"` — 8 + 8 slabik, stejný rytmus
 
 **FAIL:** Řádky mají výrazně odlišnou délku nebo přízvuk padá na špatné místo.
-- `"Měsíc svítí" (3 slabiky) / "Do temné noci, která všechno skrývá" (9 slabik)` — nelze zazpívat
+- `"Měsíc svítí" (4 slabiky) / "Do temné noci, která všechno skrývá" (11 slabik)` — bez záměrného frázování výrazně odlišný rytmus
 
 **KRITIK musí:** Uvést počet slabik a označit nesoulad.
 
@@ -46,7 +46,7 @@ Výsledek kontroly je jednoznačný:
 - `"Nové hry nabízejí svůj lesk"` — standardní česká shoda přídavného jména s podstatným jménem
 
 **FAIL:** Rým vynutil nesprávný pád, rod, čas nebo nepřirozený tvar.
-- `"Šel jsem do lesa / Kde rostla krása"` — `lesa` je 2. pád, ale `krása` je 1. pád; rým tlačí nesprávnou vazbu
+- `"Šel jsem do krásný lesa"` — chybná shoda přídavného jména s podstatným v 2. pádě; spisovně `do krásného lesa`
 - `"Chtěl jsem ti dát květinách"` — chybný pád kvůli rýmu
 - `"Nový hry mu cpou svůj lesk"` — neodůvodněná obecná čeština v textu požadovaném jako standardní český výstup; oprava `"Nové hry mu nabízejí svůj lesk"`
 
@@ -95,7 +95,7 @@ Výsledek kontroly je jednoznačný:
 
 **FAIL:** Delší než 3 věty, obsahuje češtinu, nebo je příliš obecný.
 - `"Je to taková pomalá smutná písnička s kytarou a zpěvem"` — česky, moc obecné, bez tempa
-- `"A cinematic orchestral piece with a choir, then it breaks down into a dubstep drop..."` — příliš dlouhé a popisné
+- `"A song with instruments and vocals."` — příliš obecné; chybí žánr, tempo, nástroje, konkrétní vokál a atmosféra
 
 ---
 
@@ -120,7 +120,7 @@ Výsledek kontroly je jednoznačný:
 
 **KRITIK musí před povolením přípravy coveru:** Ověřit TITLE, jednoznačnost příběhu, stylu, emocí, symbolů a skutečného konce. Nehodnotí ještě neexistující S-cover.
 
-**PROMPTER ve finální fázi musí po finalním `PASS`:** Zachovat příběh a skutečný konec, nepřidat slunečný triumf ke ztrátě, použít přesnou velikost `1024 × 1024 px`, poměr `1:1`, zjednodušený poměr `1:1` a správná pravidla textu.
+**PROMPTER ve finální fázi musí po finalním `PASS`:** Zachovat příběh a skutečný konec, nepřidat slunečný triumf ke ztrátě, použít přesnou velikost `1024 × 1024 px`, poměr `1:1`, zjednodušený poměr `1:1` a správná pravidla textu. Analýza je interní; výstup pouze S-COVER. KRITIK po vytvoření ověří specifikaci a při chybě vrátí PROMPTER k opravě před vydáním.
 
 ---
 
