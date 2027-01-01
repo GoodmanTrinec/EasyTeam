@@ -157,3 +157,9 @@ Tento deník zaznamenává klíčová rozhodnutí o směřování EasyTeam proje
 **Rozhodnutí:** Jediný nevyhovující rým automaticky znamená `FAIL`; ostatní vlastnosti textu ho nemohou kompenzovat. Pokud stávající rýmové schéma nefunguje, BÁSNÍK může změnit schéma (AABB ↔ ABAB), přepsat celou sloku nebo celý text, při zachování briefu, významu a přirozeného jazyka.
 
 **Dopad:** KRITIK označí konkrétní dvojice či nefunkční schéma a po opravě zkontroluje všechny rýmy znovu. Platí v každém kole i ve final gate.
+
+### 2027-01-01 — Čtyři aktivní role AI
+
+**Rozhodnutí:** KRITIK přebírá řízení workflow od MODERÁTOR; PROMPTER přebírá finální cover od COVERMASTER. Aktivní role jsou KRITIK, HUDEBNÍK, BÁSNÍK a PROMPTER, UŽIVATEL je pouze rozhraní.
+
+**Dopad:** Každé kolo zachová šest funkčních etap (KRITIK otevření → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK kontrola → KRITIK uzavření). Samostatný final gate zůstává povinný; cover připraví PROMPTER až po PASS a KRITIK zkontroluje jeho specifikaci. Výstupní sekce COVERMASTER a S-COVER zůstávají. Historické role se archivují; staré příklady a testovací výsledky jsou historické. Počet kol, pravidlo GO, limit 3000 znaků, hlavní brána rýmů, 1:1, jediný finální výstup a ostatní pravidla se nemění.

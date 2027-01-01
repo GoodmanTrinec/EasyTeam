@@ -6,7 +6,7 @@ UŽIVATEL zadává téma, počet kol, jazyk, styl, název písně, volitelný te
 ## Vstupy
 - Volitelné: téma, styl, jazyk, počet kol
 - Volitelné: název písně, interpret, autor, vlastní text na S-cover
-- Nabídky a otázky od EasyTeam (MODERÁTOR)
+- Nabídky a otázky od EasyTeam (KRITIK)
 
 ## Výstupy
 - Krátké příkazy: `GO`, `?`
@@ -23,7 +23,7 @@ UŽIVATEL zadává téma, počet kol, jazyk, styl, název písně, volitelný te
 
 ## Must not do
 - Není vyžadováno psát dlouhé věty
-- Není vyžadováno volat `MODERÁTOR, zahaj kolo 1`
+- Není vyžadováno volat `KRITIK, zahaj kolo 1`
 
 ## Low-typing podpora
 - `GO` spouští AUTO po načtení briefu.

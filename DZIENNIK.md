@@ -290,3 +290,9 @@ Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptanc
 - Dodano AGENTS.md jako punkt wejścia, a ustawienia projektu ChatGPT wskazują aktualne instrukcje na main; odczyt 13/13 plików potwierdzony.
 - Rymy są głównym kryterium: jeden wadliwy rym oznacza FAIL w każdej rundzie i final gate. Przy nieskutecznym schemacie BÁSNÍK może zmienić schemat, przepisać zwrotkę lub cały tekst, zachowując brief.
 - Zaktualizowano główny prompt, role BÁSNÍK/KRITIK, rubrykę QA i dziennik decyzji. Test pełnego AUTO pozostaje do wykonania.
+
+## 2027-01-01 — Konsolidacja workflow: cztery role AI
+
+- KRYTYK przejął prowadzenie rund od MODERATORA; PROMPTER przejął przygotowanie okładki od COVERMASTER.
+- Zachowano sześć etapów rundy, osobny final gate, twardą bramkę rymów, końcową kontrolę okładki, limit 3000 znaków i format 1024 × 1024, 1:1. Zachowano wszystkie sekcje końcowe.
+- Zaktualizowano AGENTS.md, główne prompty CZ/EN, aktywne role, workflow, dokumentację i listę testów regresyjnych. Dawne definicje ról zachowano w archiwum. Test praktyczny AUTO pozostaje do wykonania.

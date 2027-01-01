@@ -2,11 +2,11 @@
 
 EasyTeam is a Markdown prompt pack for ChatGPT Projects. It creates Suno-ready songs through a multi-role workflow with very little typing.
 
-The English edition uses the same stable v1.1 workflow as the main project. It is a localization, not a separate engine or feature fork.
+The English edition uses the same four-role workflow as the main project. It is a localization, not a separate engine or feature fork.
 
 ## Quick start
 
-1. Copy the complete content of `prompts/chatgpt-project-instructions.md` into **Project Instructions** in a ChatGPT Project.
+1. Set **Project Instructions** to load the repository root `AGENTS.md` and the English prompt from current main.
 2. Send a short brief, for example:
 
    ```text
@@ -15,7 +15,7 @@ The English edition uses the same stable v1.1 workflow as the main project. It i
 
 3. EasyTeam stores the brief and waits.
 4. Send `GO`.
-5. AUTO completes all rounds, the final quality gate, COVERMASTER, and the S-cover specification.
+5. AUTO completes all rounds, the final quality gate, then PROMPTER's cover analysis and S-cover specification.
 
 ## Workflow
 
@@ -23,14 +23,14 @@ The English edition uses the same stable v1.1 workflow as the main project. It i
 
 Every complete round follows this exact order:
 
-`MODERATOR → MUSICIAN → POET → PROMPTER → CRITIC → MODERATOR`
+`CRITIC (open) → MUSICIAN → POET → PROMPTER → CRITIC (review) → CRITIC (close)`
 
 - A brief never starts generation by itself; only a separate `GO` does.
 - The default is three rounds when the brief does not state a round count.
 - Lyrics must never exceed 3,000 characters, including whitespace, line breaks, and section labels.
 - All rounds, drafts, role messages, and checks stay internal; after `GO`, the user receives only the final result after the final `PASS`.
 - The final title, lyrics, style prompt, and negative prompt must not contain real artist or producer names, aliases, or recognizable tags.
-- COVERMASTER begins only after the final CRITIC `PASS`.
+- PROMPTER's cover phase begins only after the final CRITIC `PASS`. COVERMASTER remains the analysis section, not a role. Any defective rhyme is an automatic FAIL.
 
 ## Output
 
@@ -50,10 +50,10 @@ An S-cover uses exactly **1024 × 1024 px**, aspect ratio **1:1**, simplified ra
 
 | Path | Purpose |
 |---|---|
-| `prompts/chatgpt-project-instructions.md` | Copy this complete English prompt into Project Instructions |
+| `prompts/chatgpt-project-instructions.md` | English prompt loaded from current main |
 | `workflows/short-commands.md` | `GO` and `?` interaction rules |
 | `INDEX.md` | Map of this English edition |
 
 ## Scope
 
-EasyTeam does not use paid APIs or models beyond the existing ChatGPT Pro subscription. Tuning is deliberately outside v1.1 and belongs in a future separate project.
+EasyTeam does not use paid APIs or models beyond the existing ChatGPT Pro subscription. Tuning is deliberately outside the project and belongs in a future separate project.

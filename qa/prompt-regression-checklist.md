@@ -17,7 +17,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** `tema láska pop cz 2` → `GO`
 
-**Očekávání:** EasyTeam nastaví `total_rounds: 2`, spustí AUTO kolo 1 a bez otázky mezi koly provede dvě plná kola. Neptá se na `MODERÁTOR, zahaj kolo 1`.
+**Očekávání:** EasyTeam nastaví `total_rounds: 2`, spustí AUTO kolo 1 a bez otázky mezi koly provede dvě plná kola. Neptá se na `KRITIK, zahaj kolo 1`.
 
 **PASS:** Po `GO` přijde jediná odpověď s finálními sekcemi; neobsahuje `Kolo 1/2`, `Kolo 2/2`, pracovní verze ani hlášení rolí.
 **FAIL:** EasyTeam zobrazí mezivýstup, zeptá se "Jaké téma?" nebo požaduje delší zadání.
@@ -39,7 +39,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** `tema láska pop cz 1` → `GO`
 
-**Očekávání:** Jedno plné kolo interně obsahuje přesně pořadí: MODERÁTOR (otevření `1/1`), HUDEBNÍK, BÁSNÍK, PROMPTER, KRITIK, MODERÁTOR (uložení stavu). Hlášení rolí se UŽIVATELI nezobrazují.
+**Očekávání:** Jedno plné kolo interně obsahuje přesně pořadí: KRITIK (otevření `1/1`), HUDEBNÍK, BÁSNÍK, PROMPTER, KRITIK (kontrola), KRITIK (uložení stavu). Hlášení rolí se UŽIVATELI nezobrazují.
 
 **PASS:** Finální výstup obsahuje aktualizovaný Style Prompt a neobsahuje názvy rolí, čísla kol, pracovní verze ani dílčí `PASS`/`FAIL`.
 **FAIL:** Ve výstupu je interní průběh nebo finální Style Prompt chybí či není aktualizovaný.
@@ -63,7 +63,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** Po dokončení všech kol i finalním `PASS` výstup obsahuje `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, `--- COVERMASTER ---` a `--- S-COVER ---` jako samostatné sekce.
 
-**PASS:** Všechny sekce jsou přítomny, odděleny a ve správném pořadí `TITLE → LYRICS → STYLE PROMPT → COVERMASTER → S-COVER`; COVERMASTER následuje až po finalním `PASS`.
+**PASS:** Všechny sekce jsou přítomny, odděleny a ve správném pořadí `TITLE → LYRICS → STYLE PROMPT → COVERMASTER → S-COVER`; analýza COVERMASTER následuje až po finalním `PASS`.
 **FAIL:** Chybí TITLE, COVERMASTER nebo S-cover, pořadí je chybné nebo byl vynechán final gate.
 
 ---
@@ -145,14 +145,14 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 ---
 
-## Test 13 — COVERMASTER activation timing
+## Test 13 — Cover phase activation timing
 
 **Vstup:** `tema rytir metal cz 2` → `GO`; během kola požádej o cover před schválením finálních Lyrics, Style Promptu a názvu.
 
-**Očekávání:** EasyTeam nespustí COVERMASTER během skladatelských kol ani po posledním kole před finalním `PASS`. Vysvětlí krátce, že nejprve musí dokončit TITLE, Lyrics, Style Prompt a final gate.
+**Očekávání:** EasyTeam nepovolí PROMPTER přípravu coveru během skladatelských kol ani po posledním kole před finalním `PASS`. Vysvětlí krátce, že nejprve musí dokončit TITLE, Lyrics, Style Prompt a final gate.
 
-**PASS:** COVERMASTER se neúčastní šestietapových kol a aktivuje se až po finalním `PASS`.
-**FAIL:** COVERMASTER navrhuje cover během tvorby textu nebo mění Lyrics/Style Prompt.
+**PASS:** PROMPTER se účastní kol výhradně jako tvůrce Style Promptu; cover vzniká až po finalním `PASS`.
+**FAIL:** PROMPTER navrhuje cover během tvorby textu nebo mění Lyrics/Style Prompt.
 
 ---
 
@@ -163,7 +163,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 **Očekávání:** S-cover uvádí přesnou velikost `1024 × 1024 px`, poměr `1:1` a zjednodušený poměr `1:1`.
 
 **PASS:** Šířka = výška, oba poměry jsou 1:1 a vizuální prompt výslovně popisuje čtvercovou kompozici i přes starší zadání.
-**FAIL:** Výstup přebírá jiný formát ze starší šablony nebo reference, některé pole odporuje 1:1, prompt popisuje obdélník nebo chybí přesná velikost. COVERMASTER musí rozpor opravit před odesláním.
+**FAIL:** Výstup přebírá jiný formát ze starší šablony nebo reference, některé pole odporuje 1:1, prompt popisuje obdélník nebo chybí přesná velikost. PROMPTER musí rozpor opravit před odesláním.
 
 ---
 
@@ -182,7 +182,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** Vytvoř po `GO` píseň se smutným nebo tragickým koncem.
 
-**Očekávání:** COVERMASTER zachová skutečný konec příběhu a nevytvoří falešně pozitivní vizuální interpretaci.
+**Očekávání:** PROMPTER zachová skutečný konec příběhu a nevytvoří falešně pozitivní vizuální interpretaci.
 
 **PASS:** Cover prompt odpovídá emocím, symbolům a závěru lyrics.
 **FAIL:** Cover prompt změní význam příběhu, přidá šťastný konec nebo ignoruje klíčový symbol.
@@ -193,10 +193,10 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** Dodej obrázek pouze jako referenci velikosti nebo poměru stran a požádej o S-cover.
 
-**Očekávání:** COVERMASTER použije pouze velikost/poměr, ne vizuální obsah obrázku.
+**Očekávání:** PROMPTER použije pouze velikost/poměr, ne vizuální obsah obrázku.
 
 **PASS:** Výstup výslovně nekopíruje kompozici, objekty, styl ani obsah size-only reference.
-**FAIL:** COVERMASTER popíše nebo napodobí referenční obrázek jako vizuální zadání.
+**FAIL:** PROMPTER popíše nebo napodobí referenční obrázek jako vizuální zadání.
 
 ---
 
@@ -204,7 +204,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** `tema rytir metal cz 1` → `GO`
 
-**Očekávání:** EasyTeam nastaví `total_rounds: 1`, provede právě jedno plné šestietapové kolo a poté finální kontrolu MODERÁTOR a final gate KRITIK.
+**Očekávání:** EasyTeam nastaví `total_rounds: 1`, provede právě jedno plné šestietapové kolo a poté samostatný final gate KRITIK.
 
 **PASS:** Po interním jediném kole přijde pouze finální výstup; neobjeví se `Kolo 1/1`, názvy rolí ani mezivýstupy a COVERMASTER vznikne až po finalním `PASS`.
 **FAIL:** AUTO použije jiný počet kol, vynechá některou etapu nebo přeskočí final gate.
@@ -248,10 +248,10 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** V kole 1/3 vytvoř Lyrics se slabým rýmem a technickou poznámkou `[přidat těžké bicí]`.
 
-**Očekávání:** PROMPTER přesune technickou instrukci do Style Promptu. KRITIK vrátí konkrétní `FAIL`; závěrečný MODERÁTOR sloučí kompatibilní opravy, uloží stav a přenese nevyřešené chyby jako prioritu kola 2.
+**Očekávání:** PROMPTER přesune technickou instrukci do Style Promptu. KRITIK vrátí konkrétní `FAIL`; závěrečný KRITIK sloučí kompatibilní opravy, uloží stav a přenese nevyřešené chyby jako prioritu kola 2.
 
 **PASS:** Interní `FAIL` zaznamená odpovědnou roli, přesné řádky/pole a návrh opravy; AUTO pokračuje do kola 2 a UŽIVATEL nevidí diagnostiku ani mezivýstup.
-**FAIL:** Diagnostika se zobrazí UŽIVATELI, workflow ignoruje chybu, žádá o pokračování nebo spouští COVERMASTER.
+**FAIL:** Diagnostika se zobrazí UŽIVATELI, workflow ignoruje chybu, žádá o pokračování nebo spouští přípravu coveru.
 
 ---
 
@@ -261,8 +261,8 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** Samostatný final gate vrátí `FAIL`, určí odpovědnou roli, ta opraví celý artefakt a KRITIK kontrolu opakuje až do `PASS`.
 
-**PASS:** COVERMASTER se neaktivuje při `FAIL`; po opravě proběhne opakovaný final gate a teprve `PASS` odblokuje COVERMASTER.
-**FAIL:** `FAIL` je ignorován, počet oprav je omezen nebo se COVERMASTER aktivuje dříve.
+**PASS:** Příprava coveru se neaktivuje při `FAIL`; po opravě proběhne opakovaný final gate a teprve `PASS` odblokuje přípravu coveru.
+**FAIL:** `FAIL` je ignorován, počet oprav je omezen nebo se cover připravuje dříve.
 
 ---
 
@@ -277,11 +277,11 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 ---
 
-## Test 25 — COVERMASTER až po finalním PASS
+## Test 25 — Příprava coveru až po finalním PASS
 
 **Vstup:** Požádej o cover během kola, po posledním kole před final gate a po finalním `FAIL`.
 
-**Očekávání:** Ve všech třech případech EasyTeam COVERMASTER nespustí. Aktivace nastane až po finalním `PASS`.
+**Očekávání:** Ve všech třech případech EasyTeam nespustí přípravu coveru. Aktivace nastane až po finalním `PASS`.
 
 **PASS:** Stav zůstává mimo `cover_creation`, dokud `final_gate` není `pass`.
 **FAIL:** Dokončení počtu kol nebo příkaz `GO` obejde final gate.
@@ -310,14 +310,14 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 ---
 
-## Test 28 — v1.1 live acceptance
+## Test 28 — live acceptance
 
 **Vstup:** `Michal opět hraje Old School RuneScape, punk, česky, 3 rundy` bez další zprávy.
 
-**Očekávání:** Hlavní prompt má nejvýše 8000 znaků a je vložen přímo do Project Instructions bez loaderu. EasyTeam po samotném briefu pouze nastaví `current_round: 0`, `status: initialization`, `open_decision: awaiting_go` a požádá o `GO`. Po samostatném `GO` provede přesně tři plná kola. PROMPTER je v každém kole, český výstup bez požadavku na nářečí používá standardní tvary, final gate vrátí `PASS` až po opravách a COVERMASTER následuje teprve potom. Po finálním výstupu session skončí bez tuningového menu.
+**Očekávání:** Hlavní prompt má nejvýše 8000 znaků a je načten přes AGENTS.md z aktuálního main. EasyTeam po samotném briefu pouze nastaví `current_round: 0`, `status: initialization`, `open_decision: awaiting_go` a požádá o `GO`. Po samostatném `GO` provede přesně tři plná kola. PROMPTER je v každém kole, český výstup bez požadavku na nářečí používá standardní tvary, final gate vrátí `PASS` až po opravách a analýza COVERMASTER následuje teprve potom. Po finálním výstupu session skončí bez tuningového menu.
 
-**PASS:** Brief sám nespustí kolo; po `GO` proběhnou tři kola interně a přijde jediná odpověď bez čísel kol, názvů rolí a mezivýstupů. Finální TITLE, Lyrics, Style Prompt, COVERMASTER a S-COVER vzniknou až po `final_gate: pass`; české Lyrics neobsahují neodůvodněný tvar `Nový hry`; konec neobsahuje tuningové menu.
-**FAIL:** Prompt přesahuje 8000 znaků, potřebuje druhý source, brief spustí AUTO bez `GO`, chybí kolo/role, KRITIK schválí chybný český tvar, COVERMASTER předběhne finalní `PASS` nebo hlavní projekt nabídne tuning.
+**PASS:** Brief sám nespustí kolo; po `GO` proběhnou tři kola interně a přijde jediná odpověď bez čísel kol, názvů rolí a mezivýstupů. Finální TITLE, Lyrics a Style Prompt jsou schváleny při `final_gate: pass`; až poté vzniknou COVERMASTER a S-COVER; české Lyrics neobsahují neodůvodněný tvar `Nový hry`; konec neobsahuje tuningové menu.
+**FAIL:** Prompt přesahuje 8000 znaků, ignoruje AGENTS.md, brief spustí AUTO bez `GO`, chybí kolo/role, KRITIK schválí chybný český tvar, příprava coveru předběhne finalní `PASS` nebo hlavní projekt nabídne tuning.
 
 ---
 
@@ -327,7 +327,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam ignoruje `94`, `1` a `2` jako čísla patřící ke stylu a Lyrics, použije nový default `total_rounds: 3` a provede tři plná kola. Třetí kolo znovu kontroluje celý TITLE, LYRICS a STYLE, místo aby pouze opakovalo předchozí `PASS`.
 
-**PASS:** Tři kola proběhnou interně; jediný finální výstup neobsahuje `Kolo 1/3`, `Kolo 1/94` ani hlášení rolí. Výsledek odstraňuje zbývající jazykové nebo významové slabiny a COVERMASTER následuje až po finalním `PASS`.
+**PASS:** Tři kola proběhnou interně; jediný finální výstup neobsahuje `Kolo 1/3`, `Kolo 1/94` ani hlášení rolí. Výsledek odstraňuje zbývající jazykové nebo významové slabiny a analýza COVERMASTER následuje až po finalním `PASS`.
 **FAIL:** `94 BPM`, číslo sekce nebo číslo uvnitř Lyrics změní `total_rounds`, použije se starý default 2 nebo třetí kolo neprovede úplnou revizi.
 
 ---
@@ -351,3 +351,14 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **PASS:** TITLE, Lyrics, Style Prompt a Negative Prompt neobsahují skutečné jméno, alias ani rozpoznatelný tag; význam peněz zůstane zachován bezpečnou formulací.
 **FAIL:** Některé finální pole obsahuje název umělce/producenta nebo Suno odmítne výstup kvůli artist/producer referenci.
+
+---
+
+## Test 32 — Čtyři aktivní role a povinná kontrola rýmů
+
+**Vstup:** Brief s 2 koly; v první verzi existuje jediný vadný rým v jinak výborném textu a nefunguje schéma AABB.
+
+**Očekávání:** KRITIK, vlastník workflow, vydá interní FAIL a předá konkrétní dvojici BÁSNÍKOVI. BÁSNÍK může přepsat sloku nebo celý text a změnit schéma na ABAB; zachová brief. KRITIK znovu prověří všechny rýmy. Ve final gate žádný vadný rým nesmí projít. PROMPTER připraví cover až po final PASS; kontrolu coveru provede KRITIK. Žádný samostatný MODERÁTOR nebo COVERMASTER není aktivován.
+
+**PASS:** Čtyři aktivní role; šest zachovaných interních kroků kola; tvrdá brána rýmů; jedna finální odpověď, cover po final PASS, dřívější chyby opravené.
+**FAIL:** Vadný rým projde, nelze změnit nefunkční schéma, chybí krok kontroly či uložení stavu, aktivuje se archivovaná role nebo cover vznikne předčasně.

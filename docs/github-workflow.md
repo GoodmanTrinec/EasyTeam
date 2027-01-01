@@ -29,8 +29,7 @@ ChatGPT Pro nebo Codex může podle dostupných oprávnění číst soubory z Gi
 ### 2. Použití v ChatGPT
 
 1. Otevři ChatGPT Project.
-2. Do Project Instructions vlož celý `prompts/chatgpt-project-instructions.md`; soubor musí zůstat pod limitem 8000 znaků.
-   Commit/push sám tuto vloženou kopii neaktualizuje. Po změně promptu nahraď celý obsah Project Instructions aktuální verzí z repozitáře; každý cover musí i nadále zůstat čtvercový, 1:1.
+2. Do Project Instructions vlož krátkou inicializaci odkazující na `AGENTS.md` z GoodmanTrinec/EasyTeam main. Při každé nové písni se načtou aktuální soubory; nepoužívej staré kopie. Každý cover zůstává čtvercový, 1:1.
 3. Ověř, že po samotném briefu EasyTeam čeká na `GO` a že teprve samostatné `GO` spustí AUTO.
 4. Pokud používáš GitHub integraci, ChatGPT může číst soubory přímo z repa. Zápis vyžaduje samostatné oprávnění pro commit/push.
 
@@ -40,8 +39,8 @@ Používej jasné zprávy, např.:
 - `"Fix critic strictness for weak rhymes"`
 - `"Add example for pop ballad workflow"`
 - `"Simplify EasyTeam start command to GO"`
-- `"Fix typo in moderator role prompt"`
-- `"Align COVERMASTER across EasyTeam project"`
+- `"Fix typo in critic role prompt"`
+- `"Align final cover phase across EasyTeam project"`
 
 ### 4. Co nedělat
 

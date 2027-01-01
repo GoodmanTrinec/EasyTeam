@@ -8,16 +8,16 @@ Przed pierwszą odpowiedzią dotyczącą projektu przeczytaj w całości aktualn
 
 1. README.md — cel, struktura i opis projektu.
 2. prompts/chatgpt-project-instructions.md — obowiązujące zachowanie, stan sesji i zasady wykonania.
-3. prompts/roles/moderator.md
-4. prompts/roles/musician.md
-5. prompts/roles/poet.md
-6. prompts/roles/prompter.md
-7. prompts/roles/critic.md
-8. prompts/roles/covermaster.md
-9. prompts/roles/user.md
-10. workflows/short-commands.md — komendy i przebieg.
-11. qa/critic-rubric.md — kontrola jakości.
-12. docs/decision-log.md — ustalenia projektu; DZIENNIK.md odczytaj, gdy potrzebujesz historii lub stanu projektu.
+3. prompts/roles/critic.md — kontrola jakości i prowadzenie procesu.
+4. prompts/roles/musician.md — koncepcja muzyczna.
+5. prompts/roles/poet.md — tytuł, tekst, rymy.
+6. prompts/roles/prompter.md — styl muzyczny i po finalnym PASS okładka.
+7. prompts/roles/user.md — interfejs użytkownika, nie rola AI.
+8. workflows/short-commands.md — przebieg.
+9. qa/critic-rubric.md — kontrola jakości.
+10. docs/decision-log.md — ustalenia projektu; DZIENNIK.md odczytaj, gdy potrzebujesz historii lub stanu projektu.
+
+Moduły w docs/archive/roles/ są wyłącznie archiwum. Cztery aktywne role AI to KRYTYK, MUZYK, POETA i PROMPTER. COVERMASTER jest nazwą sekcji wyniku, nie osobną rolą.
 
 Sprawdź, czy każdy wymagany dokument został faktycznie odczytany. Sama lista plików nie wystarcza. Stosuj główny prompt jako nadrzędną specyfikację projektu, a dokumenty ról, workflow i QA jako jej rozwinięcie. W przypadku sprzeczności z głównym promptem zgłoś ją zamiast przywracać stare reguły. README i dziennik nie zastępują specyfikacji. Nie kieruj się nieaktualnymi kopiami promptów w historii czatu.
 

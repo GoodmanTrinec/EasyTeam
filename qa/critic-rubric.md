@@ -1,6 +1,6 @@
 # KRITIK Rubric — hodnoticí kritéria kvality písně
 
-Tento rubric definuje, jak KRITIK v každém kole a v samostatném final gate hodnotí TITLE, Lyrics, Style Prompt, požadavky briefu a připravenost vstupů pro COVERMASTER.
+Tento rubric definuje, jak KRITIK v každém kole a v samostatném final gate hodnotí TITLE, Lyrics, Style Prompt, požadavky briefu a připravenost vstupů pro finální cover.
 Každá kategorie obsahuje **PASS** a **FAIL** příklady. Při chybě KRITIK musí vždy uvést odpovědnou roli, konkrétní řádky nebo pole a způsob opravy.
 
 Výsledek kontroly je jednoznačný:
@@ -109,18 +109,18 @@ Výsledek kontroly je jednoznačný:
 
 ---
 
-## 9. TITLE a COVERMASTER readiness
+## 9. TITLE a připravenost finálního coveru
 
-**PASS:** `current_title` je přítomný a odpovídá aktuálnímu příběhu. Finální stav obsahuje čitelný příběh, hudební styl, emoce, symboly a skutečný konec, takže COVERMASTER může po finalním `PASS` vytvořit věrnou specifikaci S-coveru.
+**PASS:** `current_title` je přítomný a odpovídá aktuálnímu příběhu. Finální stav obsahuje čitelný příběh, hudební styl, emoce, symboly a skutečný konec, takže PROMPTER může po finalním `PASS` vytvořit věrnou specifikaci S-coveru.
 - `Název: Poslední hlídka`, lyrics končí tichým smířením a S-cover používá tmavou noční stráž, ne oslavný vítězný motiv.
 
-**FAIL:** TITLE chybí, zůstal po změně příběhu neaktuální nebo finální stav nedává roli COVERMASTER dost informací.
+**FAIL:** TITLE chybí, zůstal po změně příběhu neaktuální nebo finální stav nedává PROMPTER dost informací.
 - Příběh se změnil z vítězství na ztrátu, ale TITLE stále slibuje triumf.
 - Skutečný konec nebo klíčové symboly nejsou z TITLE a Lyrics jednoznačně určitelné.
 
-**KRITIK musí před aktivací COVERMASTER:** Ověřit TITLE, jednoznačnost příběhu, stylu, emocí, symbolů a skutečného konce. Nehodnotí ještě neexistující S-cover.
+**KRITIK musí před povolením přípravy coveru:** Ověřit TITLE, jednoznačnost příběhu, stylu, emocí, symbolů a skutečného konce. Nehodnotí ještě neexistující S-cover.
 
-**COVERMASTER musí po finalním `PASS`:** Zachovat příběh a skutečný konec, nepřidat slunečný triumf ke ztrátě, použít přesnou velikost `1024 × 1024 px`, poměr `1:1`, zjednodušený poměr `1:1` a správná pravidla textu.
+**PROMPTER ve finální fázi musí po finalním `PASS`:** Zachovat příběh a skutečný konec, nepřidat slunečný triumf ke ztrátě, použít přesnou velikost `1024 × 1024 px`, poměr `1:1`, zjednodušený poměr `1:1` a správná pravidla textu.
 
 ---
 
@@ -131,7 +131,7 @@ Výsledek kontroly je jednoznačný:
 ## Použití v kole a ve final gate
 
 - Každé plné kolo obsahuje kontrolu KRITIK po aktualizaci Lyrics i Style Promptu.
-- `FAIL` uvnitř kola se předá závěrečnému MODERÁTOR, který uloží kompatibilní opravy a nevyřešené chyby pro další kolo.
-- Po všech kolech MODERÁTOR zkontroluje TITLE, Lyrics, Style Prompt a brief a spustí samostatný final gate KRITIK.
+- `FAIL` uvnitř kola se předá vlastnímu závěrečnému kroku KRITIK, který uloží kompatibilní opravy a nevyřešené chyby pro další kolo.
+- Po všech kolech KRITIK spustí samostatný final gate a znovu zkontroluje TITLE, Lyrics, Style Prompt a brief.
 - Při finalním `FAIL` odpovědná role opraví celý dotčený artefakt a KRITIK kontrolu opakuje bez pevného limitu.
-- COVERMASTER nesmí být aktivován, dokud final gate nevrátí `PASS`.
+- Příprava coveru nesmí být povolena, dokud final gate nevrátí `PASS`.

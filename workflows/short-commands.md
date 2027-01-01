@@ -13,7 +13,7 @@ EasyTeam používá low-typing interakci. Hlavní projekt zná pouze dva samosta
 
 ## Brief není start
 
-Při prvním podnětu ke každé nové písni, před otázkami i výkladem briefu, načti z aktuálního commitu main v GoodmanTrinec/EasyTeam prompts/chatgpt-project-instructions.md, prompts/roles/*.md, workflows/short-commands.md a qa/critic-rubric.md. Načti je jednou pro danou píseň. Při GO i v každém kole používej tutéž verzi bez opětovného načtení; má přednost před staršími kopiemi. Po načtení zpracuj původní zprávu. Pokud čtení selže, uveď chybějící zdroj a ponech brief čekající.
+Při prvním podnětu ke každé nové písni načti aktuální main podle AGENTS.md; používej pouze čtyři aktivní role AI. Načti je jednou pro danou píseň. Při GO i v každém kole používej tutéž verzi bez opětovného načtení; má přednost před staršími kopiemi. Po načtení zpracuj původní zprávu. Pokud čtení selže, uveď chybějící zdroj a ponech brief čekající.
 
 Samotný brief se pouze uloží. EasyTeam nastaví `current_round: 0`, `status: initialization`, `final_gate: not_run`, `open_decision: awaiting_go` a odpoví:
 
@@ -49,13 +49,13 @@ Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, COVERMASTER a S-COVER.
 - Výslovný údaj `počet kol: N`, `N kol/kola`, `N rund/rundy` nebo `N rounds` určuje `total_rounds`. Jinak lze použít kladné celé číslo pouze jako poslední prvek kompaktního briefu.
 - `94 BPM`, roky, data, čísla ve značkách typu `[Verse 2]` a čísla uvnitř dodaných Lyrics nejsou počtem kol. Bez platného údaje se použijí 3 kola.
 - AUTO provede všechna kola bez otázek mezi nimi.
-- Plné kolo je vždy MODERÁTOR → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK → MODERÁTOR.
+- Plné kolo je vždy KRITIK (otevření) → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK (kontrola) → KRITIK (uzavření).
 - Všechny etapy a opravy probíhají interně; po `GO` se nezobrazují mezivýstupy, role ani čísla kol.
 - `FAIL` uvnitř kola se automaticky předá do dalšího kola.
-- Po všech kolech následuje kontrola MODERÁTOR a samostatný final gate KRITIK.
+- Po všech kolech následuje kontrola KRITIK a samostatný final gate KRITIK.
 - Před `PASS` KRITIK spočítá celý blok Lyrics (max. 3000 znaků) a zkontroluje všechna finální pole na jména, aliasy a tagy skutečných umělců či producentů.
 - Finalní `FAIL` spustí automatickou opravu a opakovanou kontrolu až do `PASS`.
-- COVERMASTER se aktivuje pouze po finalním `PASS`.
+- PROMPTER zahájí přípravu coveru pouze po finalním `PASS`.
 
 ## Konec session
 
@@ -75,6 +75,6 @@ Hlavní projekt nenabízí tuning ani další menu. Tuning bude samostatný budo
 - `GO` bez briefu nesmí vytvořit píseň z vymyšleného tématu.
 - AUTO se nesmí ptát na pokračování mezi koly.
 - AUTO nesmí zobrazovat mezivýstupy, interní role ani průběh kol.
-- Žádné kolo nesmí vynechat PROMPTER ani závěrečného MODERÁTORA.
-- COVERMASTER se nesmí spustit před finalním `PASS`.
+- Žádné kolo nesmí vynechat PROMPTER ani závěrečného KRITIKA.
+- Příprava coveru se nesmí spustit před finalním `PASS`.
 - Po dokončení se nesmí otevřít tuningové nebo číslované rozhodovací menu.

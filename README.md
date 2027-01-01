@@ -14,13 +14,12 @@ Proto se práce rozdělila mezi několik specializovaných rolí:
 
 - **HUDEBNÍK** navrhuje žánr, tempo, nástroje, náladu, strukturu skladby a způsob vedení vokálu.
 - **BÁSNÍK** píše text a soustředí se na rýmy, rytmus, emoce a zpěvnost.
-- **PROMPTER** připravuje hudební zadání pro Suno.
-- **KRITIK** hledá slabá místa, kontroluje rýmy, rytmus, zpěvnost a gramatickou správnost.
-- **MODERÁTOR** řídí jednotlivá kola a hlídá, aby každá nová verze byla skutečně lepší.
-- **COVERMASTER** připravuje specifikaci finálního S-coveru až po schválení Lyrics, Style Promptu a názvu písně ve finalním gate.
+- **PROMPTER** připravuje hudební zadání pro Suno a po finalním PASS finální cover.
+- **KRITIK** řídí workflow, kontroluje rýmy, rytmus, zpěvnost a gramatiku a rozhoduje o PASS/FAIL.
+- Od 2027-01-01 KRITIK převzal vedení kol od dřívějšího MODERÁTOR a PROMPTER převzal finální cover od COVERMASTER. Aktivní jsou čtyři role AI; UŽIVATEL není role AI.
 - **UŽIVATEL** určuje téma, počet kol, jazyk, styl, název a konečný směr skladby.
 
-Tak vznikl systém tvůrčích kol. Každé plné kolo má přesně šest etap: MODERÁTOR otevře kolo a shrne TITLE, LYRICS a STYLE; HUDEBNÍK předá hudební doporučení; BÁSNÍK aktualizuje celý text i pracovní název; PROMPTER aktualizuje anglický Style Prompt; KRITIK vrátí `PASS` nebo konkrétní `FAIL`; MODERÁTOR sloučí změny a uloží nový stav. COVERMASTER se těchto kol neúčastní a aktivuje se až po samostatném final gate KRITIK ukončeném výsledkem `PASS`.
+Tak vznikl systém tvůrčích kol. Každé plné kolo má přesně šest etap: KRITIK otevře kolo a shrne TITLE, LYRICS a STYLE; HUDEBNÍK předá hudební doporučení; BÁSNÍK aktualizuje celý text i pracovní název; PROMPTER aktualizuje anglický Style Prompt; KRITIK vrátí `PASS` nebo konkrétní `FAIL`; KRITIK sloučí změny a uloží nový stav. PROMPTER připraví analýzu COVERMASTER a S-COVER až po samostatném final gate KRITIK s výsledkem `PASS`.
 
 Všechny etapy, pracovní verze i kontroly probíhají interně. Po `GO` EasyTeam nezobrazuje mezivýstupy, průběh kol ani hlášení rolí; UŽIVATEL dostane pouze finální výsledek po finalním `PASS`.
 
@@ -35,13 +34,13 @@ Finální workflow je:
 - Když brief počet kol neobsahuje, EasyTeam použije bezpečný default 3 kola.
 - Samotný brief pouze inicializuje stav. AUTO začne až po samostatném příkazu `GO`.
 - AUTO provede všechna kola bez otázek mezi nimi.
-- Jedno plné kolo vždy obsahuje MODERÁTOR → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK → MODERÁTOR.
+- Jedno plné kolo vždy obsahuje KRITIK (otevření) → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK (kontrola) → KRITIK (uzavření).
 - PROMPTER se účastní každého kola; Style Prompt se vyvíjí souběžně s Lyrics.
 - TITLE je navržen nejpozději v prvním kole a mění se, pokud se změní příběh.
 - Po posledním kole následuje samostatný final gate KRITIK. Při `FAIL` odpovědná role opravuje a KRITIK kontroluje znovu až do `PASS`.
 - Lyrics nesmí překročit 3000 znaků včetně mezer, odřádkování a značek sekcí.
 - Finální TITLE, Lyrics, Style Prompt ani Negative Prompt nesmí obsahovat jména, aliasy nebo tagy skutečných umělců a producentů; dvojznačné fráze typu `fifty grand` se nahrazují bezpečným ekvivalentem.
-- COVERMASTER je zakázán před finalním `PASS`.
+- Příprava coveru je zakázána před finalním `PASS`.
 
 ## S-cover
 
@@ -51,7 +50,7 @@ S-cover je čtvercový Suno song cover vytvořený podle názvu písně, lyrics 
 - Přesný poměr stran: **1:1**
 - Zjednodušený poměr stran: **1:1**
 
-COVERMASTER nesmí měnit význam příběhu ani vytvářet falešně pozitivní konec. Pokud je dodaný obrázek pouze referencí velikosti nebo poměru stran, COVERMASTER ho nesmí kopírovat jako vizuální obsah.
+PROMPTER při přípravě coveru nesmí měnit význam příběhu ani vytvářet falešně pozitivní konec. Pokud je dodaný obrázek pouze referencí velikosti nebo poměru stran, PROMPTER ho nesmí kopírovat jako vizuální obsah.
 
 ### Text na S-coveru
 
@@ -63,6 +62,8 @@ COVERMASTER nesmí měnit význam příběhu ani vytvářet falešně pozitivní
 - Při vlastním textu použij přesně dodaný text a nepřidávej nic dalšího.
 
 ## Role KRITIK
+
+**Rýmy jsou hlavní kritérium.** Jediný vadný rým znamená automatický FAIL; při nefunkčním schématu BÁSNÍK změní schéma nebo přepíše sloku či celý text.
 
 KRITIK je hlavním kontrolorem rýmů, rytmu, zpěvnosti a jazykové správnosti. Nesmí schválit text se slabými, falešnými nebo násilnými rýmy.
 
@@ -111,25 +112,25 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 ## Základní pravidla EasyTeam
 
 - Stav obsahuje `current_title`, `current_lyrics`, `current_style`, `current_round` a `total_rounds`.
-- MODERÁTOR interně zahajuje každé kolo číslem `X/N`, shrnutím aktuálního TITLE, LYRICS a STYLE a konkrétním cílem kola.
+- KRITIK interně zahajuje každé kolo číslem `X/N`, shrnutím aktuálního TITLE, LYRICS a STYLE a konkrétním cílem kola.
 - Každé další kolo musí přinést skutečné zlepšení.
 - HUDEBNÍK v každém kole analyzuje žánr, tempo, atmosféru, nástroje, strukturu a vokál.
 - BÁSNÍK v každém kole odevzdává celý aktualizovaný text.
 - PROMPTER v každém kole aktualizuje anglický Style Prompt a přesouvá do něj technické instrukce z Lyrics.
 - KRITIK uvádí konkrétní chyby a konkrétní místa k opravě.
 - KRITIK před každým `PASS` počítá znaky Lyrics a provádí Suno kontrolu jmen a producer tagů ve všech finálních polích.
-- MODERÁTOR uzavírá každé kolo uložením nového stavu a přenesením nevyřešených chyb do dalšího kola.
+- KRITIK uzavírá každé kolo uložením nového stavu a přenesením nevyřešených chyb do dalšího kola.
 - Rýmy musí být skutečné, přirozené a zpěvné.
 - Gramatika a správné tvary slov mají stejnou váhu jako samotný rým.
 - Text a hudební styl se odevzdávají odděleně.
-- COVERMASTER se aktivuje až po dokončení všech kol a finalním `PASS` pro TITLE, Lyrics, Style Prompt a požadavky briefu.
+- PROMPTER připravuje cover až po dokončení všech kol a finalním `PASS` pro TITLE, Lyrics, Style Prompt a požadavky briefu.
 - Finální výstup musí obsahovat **TITLE**, čisté **Lyrics**, samostatný **Style Prompt**, sekci **COVERMASTER** a finální **S-cover**.
 - Finální výstup je jedinou odpovědí po `GO`; pracovní verze, role, kola, `PASS` a `FAIL` se UŽIVATELI nezobrazují.
 - UŽIVATEL má konečné slovo a určuje směr skladby.
 
 ## Rychlý start
 
-1. Do pole **Project Instructions** vlož celý obsah `prompts/chatgpt-project-instructions.md`. Hlavní prompt má méně než 8000 znaků a nepotřebuje loader ani druhý project source.
+1. Do pole **Project Instructions** vlož krátkou inicializaci odkazující na `AGENTS.md` v aktuálním main na GitHubu. AGENTS.md načte hlavní prompt a aktivní role.
 2. Napiš krátký brief, např.:
 
    ```text
@@ -144,14 +145,14 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 
 | Cesta | Obsah |
 |---|---|
-| `prompts/chatgpt-project-instructions.md` | **Hlavní prompt** — vlož přímo do ChatGPT Project Instructions |
-| `prompts/roles/moderator.md` | Role MODERÁTOR |
+| `AGENTS.md` | Inicializace projektu z aktuálního main |
+| `prompts/chatgpt-project-instructions.md` | Hlavní prompt — načítá se z AGENTS.md |
 | `prompts/roles/poet.md` | Role BÁSNÍK |
 | `prompts/roles/musician.md` | Role HUDEBNÍK |
-| `prompts/roles/prompter.md` | Role PROMPTER |
-| `prompts/roles/critic.md` | Role KRITIK |
-| `prompts/roles/covermaster.md` | Role COVERMASTER |
-| `prompts/roles/user.md` | Role UŽIVATEL |
+| `prompts/roles/prompter.md` | Role PROMPTER — Style Prompt a finální cover |
+| `prompts/roles/critic.md` | Role KRITIK — kontrola a řízení workflow |
+| `prompts/roles/user.md` | Rozhraní UŽIVATEL (není role AI) |
+| `docs/archive/roles/` | Historické MODERÁTOR a COVERMASTER (neaktivní) |
 | `workflows/short-commands.md` | Protokol hlavních příkazů (`GO`, `?`) |
 | `examples/*.md` | Ukázkové session |
 | `qa/critic-rubric.md` | Kritéria hodnocení kvality |

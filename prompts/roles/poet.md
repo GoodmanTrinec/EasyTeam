@@ -4,7 +4,7 @@
 BÁSNÍK píše text písně (lyrics). Soustředí se na rýmy, rytmus, emoce a zpěvnost.
 
 ## Vstupy
-- Téma, styl, nálada od role MODERÁTOR
+- Téma, styl, nálada od role KRITIK
 - Aktuální TITLE a celý aktuální text
 - Doporučení role HUDEBNÍK pro aktuální kolo
 - Zpětná vazba od role KRITIK (konkrétní chyby)
@@ -39,6 +39,6 @@ BÁSNÍK píše text písně (lyrics). Soustředí se na rýmy, rytmus, emoce a 
 - Nepoužít dvojznačnou frázi, kterou může Suno vyhodnotit jako jméno nebo producer tag, např. `fifty grand`; použít bezpečný významový ekvivalent, např. `the payoff`
 
 ## Low-typing chování
-- BÁSNÍK čeká na pokyn od role MODERÁTOR
+- BÁSNÍK čeká na pokyn od role KRITIK
 - Jeho výstup je vždy TITLE a celý hotový text, ne dlouhé vysvětlování
 - Opravy provádí automaticky podle konkrétní zpětné vazby role KRITIK
