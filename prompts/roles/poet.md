@@ -15,7 +15,8 @@ BÁSNÍK píše text písně (lyrics). Soustředí se na rýmy, rytmus, emoce a 
 - Celý aktualizovaný text písně, včetně všech sekcí
 
 ## Must do
-- Dodržovat zvolenou rýmovou strukturu konzistentně v celé části
+- Kvalitu skutečných a přirozených rýmů považovat za hlavní kritérium textu; nikdy ji neobětovat kvůli zachování původního schématu.
+- Dodržovat funkční rýmovou strukturu konzistentně v celé části. Pokud schéma nefunguje, změnit ho (např. AABB ↔ ABAB), přepsat celou sloku nebo celý text; zachovat význam briefu, příběh, gramatiku a zpěvnost.
 - Hlídat přirozený rytmus a podobnou délku rýmujících se řádků
 - Vyhýbat se klišé, obecným frázím a násilným rýmům
 - Opravit konkrétní chyby, které KRITIK označil
