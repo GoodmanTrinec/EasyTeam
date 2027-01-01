@@ -303,3 +303,10 @@ Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptanc
 - Ujednolicono instrukcje CZ/EN, aktywne role, workflow, dokumentację i kryteria QA. Dwa wcześniejsze przykłady diagnostyczne zarchiwizowano; wcześniejsze piosenki i historyczne wyniki testów zachowano.
 - Dodano test regresyjny 33 i poprawiono sprzeczne przykłady QA. Pełny test generowania AUTO pozostaje do wykonania.
 - Wynik audytu statycznego: 22/22 warunków PASS, skan 18 aktywnych dokumentów — zero odwołań do wycofanych ról/sekcji. Brak deklaracji zaliczenia testu live.
+
+## 2027-01-01 — Końcowy test akceptacyjny EasyTeam
+
+- Wykonano test tekstowy AUTO na briefie o zegarmistrzu (polski, progresywny metal symfoniczny, 94 BPM, domyślne trzy rundy) po osobnej komendzie GO.
+- Artefakt: [Cena jednego świtu](examples/cena-jednego-switu.md); wynik tekstowy PASS, 984 znaków Lyrics, 3 zdania Style Prompt, specyfikacja S-COVER 1024 × 1024 i 1:1.
+- Wyniki i ograniczenia udokumentowano w [QA](qa/regression-test-results.md). Generowanie i odsłuch w Suno nie były jeszcze wykonane; test w istniejącym czacie, bez niezależnej obserwacji wewnętrznych etapów.
+- Użytkownik wskazał [Jaszczurka na chmurce](https://suno.com/s/bRFRfd9b7LIQaFPh) jako odrębny utwór referencyjny. Status wydania stabilnego pozostaje do potwierdzenia po praktycznej akceptacji nowej piosenki.

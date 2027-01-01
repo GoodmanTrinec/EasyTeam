@@ -153,3 +153,28 @@ UŽIVATEL otestoval finální TITLE, Lyrics a Style Prompt v Suno a podle specif
 **Zjištěné a opravené rozpory:** kontrola neexistujícího coveru před final gate, zobrazování diagnostiky během AUTO v testu, zastaralé příklady a chybné příklady rýmů/gramatiky v rubrice, chybějící export v anglickém promptu. Přidán test 33.
 
 **Živý test v novém chatu:** neproveden; kontrolní checklist je připraven, ale skutečné chování modelu a výsledek Suno nejsou tímto auditem ověřeny.
+
+## 2027-01-01 — Końcowy test akceptacyjny AUTO
+
+- Specyfikacja: commit `d3d1f1f33efdca1f7bdff19ac76c5b26f6a48085`.
+- Brief: zegarmistrz cofający czas za cenę wspomnień; ocalenie ukochanej kosztem pamięci o niej; polski, progresywny metal symfoniczny, 94 BPM, domyślne trzy rundy. Brief i GO w osobnych wiadomościach.
+- Wynik: [Cena jednego świtu](../examples/cena-jednego-switu.md).
+- Test wykonano w istniejącej sesji projektowej, nie w nowym czacie; nie jest to niezależny test czterech osobnych agentów.
+
+| Kontrola | Wynik |
+|---|---|
+| Brief nie uruchomił AUTO bez GO | PASS |
+| Liczba domyślna 3, 94 BPM nie oznacza liczby rund | PASS |
+| W odpowiedzi po GO brak roboczych rund i wersji | PASS |
+| Tekst w języku polskim; konsekwentny układ par rymowych, ośmiosylabowe wersy | PASS (ocena tekstowa) |
+| Limit 3000 znaków Lyrics | PASS (984 znaków, LF, łącznie z tagami i odstępami) |
+| Angielski Style Prompt, 94 BPM, maks. 3 zdania | PASS (3 zdania, 389 znaków) |
+| Kontrola fabuły i tragicznego zakończenia | PASS (ocena tekstowa) |
+| Brak jawnych nazw/tagów artystów i producentów | PASS (ocena tekstowa) |
+| S-COVER 1024 × 1024, 1:1, właściwy tytuł, zgodność z zakończeniem | PASS (specyfikacja tekstowa) |
+| Wyłącznie TITLE, LYRICS, STYLE PROMPT, S-COVER | PASS |
+| Generowanie i odsłuch w Suno, faktyczna akceptacja utworu przez użytkownika | NIEPRZEPROWADZONE |
+
+**Wynik wersji tekstowej:** PASS. Ostateczna ocena muzyczna pozostaje niepotwierdzona; nie deklarujemy pełnej akceptacji Suno ani niezależnego pomiaru ukrytych etapów workflow.
+
+**Utwór referencyjny wskazany przez użytkownika:** [Jaszczurka na chmurce — Goodman3nec](https://suno.com/s/bRFRfd9b7LIQaFPh). To odrębny wcześniejszy utwór, nie audio powyższego testu.
