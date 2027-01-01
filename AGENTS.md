@@ -17,7 +17,7 @@ Przed pierwszą odpowiedzią dotyczącą projektu przeczytaj w całości aktualn
 9. qa/critic-rubric.md — kontrola jakości.
 10. docs/decision-log.md — ustalenia projektu; DZIENNIK.md odczytaj, gdy potrzebujesz historii lub stanu projektu.
 
-Moduły w docs/archive/ oraz wcześniejsze wpisy w dziennikach i historyczne utwory są wyłącznie archiwum, nie źródłem bieżących zasad. Cztery aktywne role AI to KRYTYK, MUZYK, POETA i PROMPTER. Końcowy wynik: TITLE, LYRICS, STYLE PROMPT, opcjonalny AVOID / NEGATIVE PROMPT, S-COVER. Analiza okładki jest wewnętrzna.
+Moduły w docs/archive/ oraz wcześniejsze wpisy w dziennikach i historyczne utwory są wyłącznie archiwum, nie źródłem bieżących zasad. Cztery aktywne role AI to KRYTYK, MUZYK, POETA i PROMPTER. Końcowy wynik: TITLE, LYRICS, STYLE PROMPT, obowiązkowy AVOID / NEGATIVE PROMPT, S-COVER. Analiza okładki jest wewnętrzna.
 
 Sprawdź, czy każdy wymagany dokument został faktycznie odczytany. Sama lista plików nie wystarcza. Stosuj główny prompt jako nadrzędną specyfikację projektu, a dokumenty ról, workflow i QA jako jej rozwinięcie. W przypadku sprzeczności z głównym promptem zgłoś ją zamiast przywracać stare reguły. README i dziennik nie zastępują specyfikacji. Nie kieruj się nieaktualnymi kopiami promptów w historii czatu.
 

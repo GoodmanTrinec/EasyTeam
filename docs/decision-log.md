@@ -169,3 +169,9 @@ Tento deník zaznamenává klíčová rozhodnutí o směřování EasyTeam proje
 **Rozhodnutí:** Zrušena i samostatná sekce COVERMASTER; PROMPTER provede analýzu interně a vrací pouze S-COVER. Povinné sekce jsou TITLE, LYRICS, STYLE PROMPT a S-COVER (volitelně AVOID / NEGATIVE PROMPT).
 
 **Dopad:** Čtyři aktivní role, šest interních etap, samostatný final gate, tvrdá brána rýmů, 3000 znaků a 1:1 zůstávají. KRITIK prověřuje hotový S-COVER až po jeho vytvoření. Staré diagnostické příklady se archivují, dřívější písně a záznamy zůstávají historické.
+
+### 2027-01-01 — Povinný Negative Style (Avoid)
+
+**Rozhodnutí:** AVOID / NEGATIVE PROMPT je odteď povinná výstupní položka (čtvrtá z pěti, před S-COVER); bez přepínače ON/OFF. PROMPTER vybírá a aktualizuje výluky pro konkrétní skladbu v každém kole; KRITIK kontroluje neprázdný anglický obsah a soulad se Style Promptem v každém kole i final gate. Chybějící či chybný Avoid znamená FAIL.
+
+**Dopad:** Stav obsahuje `current_avoid`, pět sekcí je povinných, ostatní pravidla (GO, čtyři role, šest etap, rýmy, 3000 znaků, 1:1) se nemění. Předchozí výsledky testů popisují tehdy platný volitelný Avoid.

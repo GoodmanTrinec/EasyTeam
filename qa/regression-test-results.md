@@ -178,3 +178,8 @@ UŽIVATEL otestoval finální TITLE, Lyrics a Style Prompt v Suno a podle specif
 **Wynik wersji tekstowej:** PASS. Ostateczna ocena muzyczna pozostaje niepotwierdzona; nie deklarujemy pełnej akceptacji Suno ani niezależnego pomiaru ukrytych etapów workflow.
 
 **Utwór referencyjny wskazany przez użytkownika:** [Jaszczurka na chmurce — Goodman3nec](https://suno.com/s/bRFRfd9b7LIQaFPh). To odrębny wcześniejszy utwór, nie audio powyższego testu.
+
+## 2027-01-01 — Zmiana: obowiązkowy AVOID / NEGATIVE PROMPT
+
+- W poprzednim teście Avoid był opcjonalny i został pominięty. Po decyzji użytkownika sekcja jest obowiązkowa; uzupełniono eksport [Cena jednego świtu](../examples/cena-jednego-switu.md).
+- Test 34 obejmuje brak/pustą wartość, sprzeczność ze Style Promptem i ponowną kontrolę. Wynik kontroli statycznej: **17/17 PASS** (długość CZ/EN, stan, obecność w każdej rundzie i final gate, obowiązki PROMPTER/KRYTYK, rubryka QA, Test 34, kolejność pięciu sekcji, brak aktywnej opcjonalności, niezmienione Lyrics/Style/S-COVER, workflow i pomoc). Test pełnego AUTO i odsłuch w Suno nie zostały powtórzone.

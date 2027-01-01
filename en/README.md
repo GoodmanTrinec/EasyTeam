@@ -19,7 +19,7 @@ The English edition uses the same four-role workflow as the main project. It is 
 
 ## Workflow
 
-`TITLE → LYRICS → STYLE PROMPT → final CRITIC PASS → S-COVER`
+`TITLE → LYRICS → STYLE PROMPT → AVOID → final CRITIC PASS → S-COVER`
 
 Every complete round follows this exact order:
 
@@ -29,6 +29,7 @@ Every complete round follows this exact order:
 - The default is three rounds when the brief does not state a round count.
 - Lyrics must never exceed 3,000 characters, including whitespace, line breaks, and section labels.
 - All rounds, drafts, role messages, and checks stay internal; after `GO`, the user receives only the final result after the final `PASS`.
+- Avoid is mandatory: a concise, nonempty English list of song-specific exclusions, consistent with the Style Prompt. Missing or invalid Avoid fails the quality gate.
 - The final title, lyrics, style prompt, and negative prompt must not contain real artist or producer names, aliases, or recognizable tags.
 - PROMPTER's cover phase begins only after the final CRITIC `PASS`. The cover analysis is internal; only S-COVER is returned. Any defective rhyme is an automatic FAIL.
 
@@ -40,7 +41,7 @@ The completed session provides:
 --- TITLE ---
 --- LYRICS ---
 --- STYLE PROMPT ---
---- AVOID / NEGATIVE PROMPT --- (optional)
+--- AVOID / NEGATIVE PROMPT ---
 --- S-COVER ---
 ```
 

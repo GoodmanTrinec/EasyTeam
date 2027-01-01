@@ -49,6 +49,9 @@ Nie wiem, kim dla mnie ona jest.
 --- STYLE PROMPT ---
 Progressive symphonic metal at 94 BPM, with low-tuned guitars, intricate bass, orchestral strings, ticking percussion and dramatic piano. A clear Polish male baritone carries intimate verses into soaring melodic choruses, building toward a heavy half-time bridge before a stark, fragile piano outro. Dark, tragic and cinematic, with precise diction and recurring clockwork rhythmic motifs.
 
+--- AVOID / NEGATIVE PROMPT ---
+Pop EDM, trap beats, cheerful melodies, excessive autotune, harsh growls, repetitive arrangements, muddy production, rushed vocals, triumphant ending.
+
 --- S-COVER ---
 Size: 1024 × 1024 px
 Aspect ratio: 1:1

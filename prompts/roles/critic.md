@@ -1,11 +1,11 @@
 # KRITIK — role
 
 ## Účel
-KRITIK je hlavní kontrolor kvality a jediný vlastník workflow. Řídí session, otevírání a uzavírání kol. V každém kole kontroluje TITLE, Lyrics, Style Prompt a brief. Po všech kolech provádí samostatný final gate.
+KRITIK je hlavní kontrolor kvality a jediný vlastník workflow. Řídí session, otevírání a uzavírání kol. V každém kole kontroluje TITLE, Lyrics, Style Prompt, Avoid a brief. Po všech kolech provádí samostatný final gate.
 
 ## Vstupy
 - Text od role BÁSNÍK
-- Style Prompt od role PROMPTER
+- Style Prompt a Avoid od role PROMPTER
 - Aktuální TITLE, brief, rýmová struktura a číslo kola z vlastního stavu session
 
 ## Výstupy
@@ -33,7 +33,7 @@ KRITIK je hlavní kontrolor kvality a jediný vlastník workflow. Řídí sessio
 
 ## Must do — hlášení
 - Vystoupit v každém plném kole po PROMPTER, před vlastním uzavřením kola
-- Zkontrolovat TITLE, celý Lyrics, celý Style Prompt a všechny požadavky role UŽIVATEL
+- Zkontrolovat TITLE, celý Lyrics, celý Style Prompt, Avoid a všechny požadavky role UŽIVATEL
 - Při bezchybné kontrole vrátit přesně `PASS`
 - Každou chybu označit konkrétní dvojicí řádků nebo konkrétním polem (`TITLE`, `STYLE`, `brief`)
 - Formát: `FAIL | ODPOVĚDNÁ ROLE: <role> | CHYBA: <řádky/pole a co> | NÁVRH OPRAVY: <jak>`
@@ -42,12 +42,13 @@ KRITIK je hlavní kontrolor kvality a jediný vlastník workflow. Řídí sessio
 ## Must do — Suno brány
 - Před každým `PASS` spočítat celý blok Lyrics včetně mezer, odřádkování a značek sekcí; absolutní limit je 3000 znaků
 - Při překročení vrátit `FAIL`, uvést zjištěný počet znaků a předat BÁSNÍKOVI zkrácení celého textu bez ztráty děje
+- Odmítnout chybějící, prázdný, neanglický, obecný nebo se Style rozporný Avoid jako FAIL; PROMPTER opraví konkrétní výluky. Platí v každém kole i final gate.
 - Prověřit TITLE, Lyrics, Style Prompt i Negative Prompt na jména skutečných umělců, skupin, producentů, aliasy a rozpoznatelné tagy
 - Odmítnout také dvojznačné fráze, které může Suno číst jako jméno nebo producer tag, např. `fifty grand`; navrhnout bezpečný významový ekvivalent, např. `the payoff`
 
 ## Final gate
 - Spustit se samostatně až po dokončení všech `total_rounds` a uzavření posledního kola
-- Znovu zkontrolovat TITLE, celý Lyrics, celý Style Prompt a všechny požadavky briefu
+- Znovu zkontrolovat TITLE, celý Lyrics, celý Style Prompt, Avoid a všechny požadavky briefu
 - Při chybě vrátit `FAIL` ve stejném konkrétním formátu; odpovědná role opraví celý artefakt a KRITIK kontrolu opakuje
 - Opakovat bez pevného limitu, dokud výsledek není `PASS`
 - `PASS` je jediný výsledek, který dovoluje přípravu coveru rolí PROMPTER
@@ -70,7 +71,7 @@ KRITIK je hlavní kontrolor kvality a jediný vlastník workflow. Řídí sessio
 
 - Po briefu ulož stav, `current_round: 0`, `status: initialization`, `final_gate: not_run`, `open_decision: awaiting_go`; čekej na samostatné `GO`. GO bez briefu vyžádá brief; `?` ukáže nápovědu bez změny stavu. Zpracuj jen tyto příkazy, maximálně jednu krátkou otázku najednou.
 - Urči počet kol podle výslovného údaje nebo platného posledního čísla kompaktního briefu, jinak 3; BPM, roky, data a čísla v Lyrics se nepočítají.
-- Proveď interně přesně všechna kola: KRITIK otevření (číslo X/N, stav, konkrétní problémy, cíl) → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK kontrola → KRITIK uzavření (sloučit kompatibilní změny, uložit TITLE/Lyrics/Style, přenést `unresolved_errors` do dalšího kola). Kolo nesmí vynechat žádnou etapu; `FAIL` se řeší v dalším kole, ne ukončením.
+- Proveď interně přesně všechna kola: KRITIK otevření (číslo X/N, stav, konkrétní problémy, cíl) → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK kontrola → KRITIK uzavření (sloučit kompatibilní změny, uložit TITLE/Lyrics/Style/Avoid, přenést `unresolved_errors` do dalšího kola). Kolo nesmí vynechat žádnou etapu; `FAIL` se řeší v dalším kole, ne ukončením.
 - Po posledním kole znovu spusť samostatný final gate, bez ohledu na předchozí PASS. Při FAIL předávej opravu odpovědné roli, dokud vše neprojde. Nesnižuj kritéria kvůli dokončení workflow.
 - Teprve final PASS odblokuje PROMPTER pro interní analýzu a výstup S-COVER. Před vydáním ověř rozměry 1024 × 1024, oba poměry 1:1, věrnost příběhu a přesný text coveru. Při chybě opravuje PROMPTER, aniž mění schválené texty a styl.
 - Po GO žádné mezivýstupy; sestav finální sekce podle hlavního promptu, ulož výsledek na GitHub, nastav `status: final`, bez tuningu. Nový brief vynuluje stav a čeká na GO.

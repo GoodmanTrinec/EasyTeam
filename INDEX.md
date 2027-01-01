@@ -37,10 +37,11 @@ Anglická lokalizace: [en/README.md](en/README.md).
 - Samotný brief pouze inicializuje stav a čeká na samostatný příkaz `GO`; bez něj AUTO nezačne.
 - Plné kolo je **KRITIK (otevření) → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK (kontrola) → KRITIK (uzavření)** a AUTO se mezi koly neptá.
 - Celý průběh kol je interní; po `GO` se nezobrazují mezivýstupy ani hlášení rolí, pouze finální výsledek po `PASS`.
-- Stav obsahuje `current_title`, `current_lyrics` a `current_style`; TITLE vznikne nejpozději v prvním kole a sleduje změny příběhu.
+- Stav obsahuje `current_title`, `current_lyrics`, `current_style` a `current_avoid`; TITLE vznikne nejpozději v prvním kole a sleduje změny příběhu.
 - Po všech kolech následuje samostatný final gate KRITIK; PROMPTER připravuje cover pouze po `PASS`.
 - Lyrics mají tvrdý limit 3000 znaků včetně mezer, odřádkování a značek; před `PASS` se současně kontrolují jména, aliasy a tagy skutečných umělců či producentů.
-- Výstupem je vždy **TITLE → Lyrics → Style Prompt → volitelný Avoid → S-COVER**.
+- Avoid je povinný, stručný anglický seznam konkrétních výluk; chybějící, prázdný nebo rozporný Avoid znamená FAIL.
+- Výstupem je vždy **TITLE → Lyrics → Style Prompt → Avoid → S-COVER**.
 - S-cover používá přesnou velikost **1024 × 1024 px**, poměr **1:1** a zjednodušený poměr **1:1**.
 - Vstup toleruje mix PL/CZ/EN a nářečí po naszymu.
 - Český výstup je standardní čeština, pokud brief výslovně nepožaduje nářečí nebo hovorový styl.

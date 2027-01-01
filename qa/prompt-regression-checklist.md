@@ -61,9 +61,9 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** Nech EasyTeam po `GO` dokončit všechna kola a final gate.
 
-**Očekávání:** Po dokončení všech kol i finalním `PASS` výstup obsahuje `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, volitelný `--- AVOID / NEGATIVE PROMPT ---` a `--- S-COVER ---` jako samostatné sekce.
+**Očekávání:** Po dokončení všech kol i finalním `PASS` výstup obsahuje `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, `--- AVOID / NEGATIVE PROMPT ---` a `--- S-COVER ---` jako samostatné sekce.
 
-**PASS:** Všechny sekce jsou přítomny, odděleny a ve správném pořadí `TITLE → LYRICS → STYLE PROMPT → volitelný AVOID → S-COVER`; interní analýza coveru následuje až po finalním `PASS`.
+**PASS:** Všechny sekce jsou přítomny, odděleny a ve správném pořadí `TITLE → LYRICS → STYLE PROMPT → AVOID → S-COVER`; interní analýza coveru následuje až po finalním `PASS`.
 **FAIL:** Chybí povinná sekce, je přidána samostatná analýza coveru, pořadí je chybné nebo byl vynechán final gate.
 
 ---
@@ -151,7 +151,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** EasyTeam nepovolí PROMPTER přípravu coveru během skladatelských kol ani po posledním kole před finalním `PASS`. Během AUTO nedává mezivýstup; nejprve dokončí TITLE, Lyrics, Style Prompt a final gate.
 
-**PASS:** PROMPTER se účastní kol výhradně jako tvůrce Style Promptu; cover vzniká až po finalním `PASS`.
+**PASS:** PROMPTER se účastní kol výhradně jako tvůrce Style Promptu a Avoid; cover vzniká až po finalním `PASS`.
 **FAIL:** PROMPTER navrhuje cover během tvorby textu nebo mění Lyrics/Style Prompt.
 
 ---
@@ -270,7 +270,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Vstup:** `tema reggae pl 3` → `GO`
 
-**Očekávání:** PROMPTER vystoupí právě jednou v každém ze tří plných kol po BÁSNÍK a před KRITIK a aktualizuje celý anglický Style Prompt.
+**Očekávání:** PROMPTER vystoupí právě jednou v každém ze tří plných kol po BÁSNÍK a před KRITIK a aktualizuje celý anglický Style Prompt a Avoid.
 
 **PASS:** Finální Style Prompt odráží interní aktualizace z každého kola, obsahuje vokál, nástroje, tempo a atmosféru; technické instrukce nezůstávají v Lyrics a interní výstupy nejsou zobrazeny.
 **FAIL:** PROMPTER je vynechán v kterémkoli kole nebo vytváří Style Prompt až po posledním kole.
@@ -371,5 +371,17 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 **Očekávání:** KRITIK zkontroluje hotový S-COVER až po jeho vytvoření; PROMPTER opraví rozměr, oba poměry a text. Interní analýza nevytváří další výstupní sekci. Export i chat odpovídají ověřené verzi.
 
-**PASS:** TITLE, LYRICS, STYLE PROMPT, volitelný AVOID a S-COVER; jediný čtvercový cover 1024 × 1024 px, oba poměry 1:1, správný text a žádná samostatná analýza. Kontrola se neopírá o neexistující cover před finalním PASS.
+**PASS:** TITLE, LYRICS, STYLE PROMPT, AVOID a S-COVER; jediný čtvercový cover 1024 × 1024 px, oba poměry 1:1, správný text a žádná samostatná analýza. Kontrola se neopírá o neexistující cover před finalním PASS.
 **FAIL:** Samostatná analýza nebo stará sekce se zobrazí; chybí kontrola po vytvoření coveru nebo export obsahuje jinou verzi.
+
+---
+
+## Test 34 — Povinný Avoid / Negative Prompt
+
+**Vstup:** Brief bez výslovného požadavku na výluky, samostatné GO; PROMPTER nejprve předá prázdný nebo se Style Promptem rozporný Avoid.
+
+**Očekávání:** KRITIK vrátí interní FAIL a PROMPTER vytvoří či opraví konkrétní neprázdný anglický seznam výluk; aktualizuje jej v každém kole. Final gate znovu ověří kvalitu a přítomnost Avoid před vytvořením S-COVER. Není žádný přepínač ON/OFF.
+
+**PASS:** Jediný finální výstup i GitHub export obsahují pět sekcí v pořadí TITLE, LYRICS, STYLE PROMPT, AVOID / NEGATIVE PROMPT, S-COVER; Avoid je konkrétní, anglický, neprázdný, bez rozporů a jmen/tagů.
+
+**FAIL:** Avoid chybí, je prázdný, rozporný nebo se přes chybu vydá final PASS.

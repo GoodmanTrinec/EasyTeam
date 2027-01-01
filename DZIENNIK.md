@@ -310,3 +310,9 @@ Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptanc
 - Artefakt: [Cena jednego świtu](examples/cena-jednego-switu.md); wynik tekstowy PASS, 984 znaków Lyrics, 3 zdania Style Prompt, specyfikacja S-COVER 1024 × 1024 i 1:1.
 - Wyniki i ograniczenia udokumentowano w [QA](qa/regression-test-results.md). Generowanie i odsłuch w Suno nie były jeszcze wykonane; test w istniejącym czacie, bez niezależnej obserwacji wewnętrznych etapów.
 - Użytkownik wskazał [Jaszczurka na chmurce](https://suno.com/s/bRFRfd9b7LIQaFPh) jako odrębny utwór referencyjny. Status wydania stabilnego pozostaje do potwierdzenia po praktycznej akceptacji nowej piosenki.
+
+## 2027-01-01 — Obowiązkowy Negative Style
+
+- Użytkownik zdecydował, że AVOID / NEGATIVE PROMPT jest obowiązkowy dla każdego wyniku, bez przełącznika ON/OFF. PROMPTER dobiera i aktualizuje spójne, angielskie wykluczenia w każdej rundzie; KRYTYK odrzuca brak, pustą sekcję lub wadliwy Avoid przed finalnym PASS.
+- Zaktualizowano oba prompty, aktywne role, workflow, dokumentację, rubrykę QA i scenariusz regresji 34. Uzupełniono eksport „Cena jednego świtu” o zaproponowaną sekcję Avoid; wcześniejszy test zachowano jako historyczny wynik.
+- Kontrola statyczna: 17/17 PASS, długości promptów CZ 7882 i EN 7904 znaków; nowego pełnego AUTO i odsłuchu w Suno nie wykonano.

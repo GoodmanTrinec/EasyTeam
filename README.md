@@ -19,13 +19,13 @@ Proto se práce rozdělila mezi několik specializovaných rolí:
 - Aktivní jsou čtyři role AI; UŽIVATEL není role AI.
 - **UŽIVATEL** určuje téma, počet kol, jazyk, styl, název a konečný směr skladby.
 
-Tak vznikl systém tvůrčích kol. Každé plné kolo má přesně šest etap: KRITIK otevře kolo a shrne TITLE, LYRICS a STYLE; HUDEBNÍK předá hudební doporučení; BÁSNÍK aktualizuje celý text i pracovní název; PROMPTER aktualizuje anglický Style Prompt; KRITIK vrátí `PASS` nebo konkrétní `FAIL`; KRITIK sloučí změny a uloží nový stav. PROMPTER interně analyzuje cover a připraví S-COVER až po samostatném final gate KRITIK s výsledkem `PASS`.
+Tak vznikl systém tvůrčích kol. Každé plné kolo má přesně šest etap: KRITIK otevře kolo a shrne TITLE, LYRICS, STYLE a AVOID; HUDEBNÍK předá hudební doporučení; BÁSNÍK aktualizuje celý text i pracovní název; PROMPTER aktualizuje anglický Style Prompt a Avoid; KRITIK vrátí `PASS` nebo konkrétní `FAIL`; KRITIK sloučí změny a uloží nový stav. PROMPTER interně analyzuje cover a připraví S-COVER až po samostatném final gate KRITIK s výsledkem `PASS`.
 
 Všechny etapy, pracovní verze i kontroly probíhají interně. Po `GO` EasyTeam nezobrazuje mezivýstupy, průběh kol ani hlášení rolí; UŽIVATEL dostane pouze finální výsledek po finalním `PASS`.
 
 Finální workflow je:
 
-**TITLE → LYRICS → STYLE PROMPT → final KRITIK PASS → S-COVER**
+**TITLE → LYRICS → STYLE PROMPT → AVOID → final KRITIK PASS → S-COVER**
 
 ## AUTO a počet kol
 
@@ -35,7 +35,7 @@ Finální workflow je:
 - Samotný brief pouze inicializuje stav. AUTO začne až po samostatném příkazu `GO`.
 - AUTO provede všechna kola bez otázek mezi nimi.
 - Jedno plné kolo vždy obsahuje KRITIK (otevření) → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK (kontrola) → KRITIK (uzavření).
-- PROMPTER se účastní každého kola; Style Prompt se vyvíjí souběžně s Lyrics.
+- PROMPTER se účastní každého kola; Style Prompt a povinný Avoid se vyvíjejí souběžně s Lyrics.
 - TITLE je navržen nejpozději v prvním kole a mění se, pokud se změní příběh.
 - Po posledním kole následuje samostatný final gate KRITIK. Při `FAIL` odpovědná role opravuje a KRITIK kontroluje znovu až do `PASS`.
 - Lyrics nesmí překročit 3000 znaků včetně mezer, odřádkování a značek sekcí.
@@ -111,20 +111,21 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 
 ## Základní pravidla EasyTeam
 
-- Stav obsahuje `current_title`, `current_lyrics`, `current_style`, `current_round` a `total_rounds`.
-- KRITIK interně zahajuje každé kolo číslem `X/N`, shrnutím aktuálního TITLE, LYRICS a STYLE a konkrétním cílem kola.
+- Stav obsahuje `current_title`, `current_lyrics`, `current_style`, `current_avoid`, `current_round` a `total_rounds`.
+- KRITIK interně zahajuje každé kolo číslem `X/N`, shrnutím aktuálního TITLE, LYRICS, STYLE a AVOID a konkrétním cílem kola.
 - Každé další kolo musí přinést skutečné zlepšení.
 - HUDEBNÍK v každém kole analyzuje žánr, tempo, atmosféru, nástroje, strukturu a vokál.
 - BÁSNÍK v každém kole odevzdává celý aktualizovaný text.
-- PROMPTER v každém kole aktualizuje anglický Style Prompt a přesouvá do něj technické instrukce z Lyrics.
+- PROMPTER v každém kole aktualizuje anglický Style Prompt i povinný Avoid a přesouvá do něj technické instrukce z Lyrics.
 - KRITIK uvádí konkrétní chyby a konkrétní místa k opravě.
 - KRITIK před každým `PASS` počítá znaky Lyrics a provádí Suno kontrolu jmen a producer tagů ve všech finálních polích.
 - KRITIK uzavírá každé kolo uložením nového stavu a přenesením nevyřešených chyb do dalšího kola.
 - Rýmy musí být skutečné, přirozené a zpěvné.
 - Gramatika a správné tvary slov mají stejnou váhu jako samotný rým.
 - Text a hudební styl se odevzdávají odděleně.
-- PROMPTER připravuje cover až po dokončení všech kol a finalním `PASS` pro TITLE, Lyrics, Style Prompt a požadavky briefu.
-- Finální výstup musí obsahovat **TITLE**, čisté **Lyrics**, samostatný **Style Prompt**, volitelný **Avoid / Negative Prompt** a finální **S-COVER**.
+- PROMPTER připravuje cover až po dokončení všech kol a finalním `PASS` pro TITLE, Lyrics, Style Prompt, Avoid a požadavky briefu.
+- Avoid je vždy neprázdný, stručný anglický seznam konkrétních hudebních výluk; nesmí odporovat Style Promptu. Chybějící nebo vadný Avoid znamená FAIL.
+- Finální výstup musí obsahovat **TITLE**, čisté **Lyrics**, samostatný **Style Prompt**, povinný **Avoid / Negative Prompt** a finální **S-COVER**.
 - Finální výstup je jedinou odpovědí po `GO`; pracovní verze, role, kola, `PASS` a `FAIL` se UŽIVATELI nezobrazují.
 - UŽIVATEL má konečné slovo a určuje směr skladby.
 
@@ -139,7 +140,7 @@ Pokud je požadovaný výstup česky a brief výslovně nežádá nářečí neb
 
 3. EasyTeam pouze potvrdí brief a počká. Poté napiš `GO` pro AUTO režim.
 4. AUTO provede všechna 3 plná kola bez dotazů mezi koly.
-5. Po finalním `PASS` dostaneš `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, volitelný `--- AVOID / NEGATIVE PROMPT ---` a `--- S-COVER ---`.
+5. Po finalním `PASS` dostaneš `--- TITLE ---`, `--- LYRICS ---`, `--- STYLE PROMPT ---`, `--- AVOID / NEGATIVE PROMPT ---` a `--- S-COVER ---`.
 
 ## Struktura projektu
 

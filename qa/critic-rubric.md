@@ -1,6 +1,6 @@
 # KRITIK Rubric — hodnoticí kritéria kvality písně
 
-Tento rubric definuje, jak KRITIK v každém kole a v samostatném final gate hodnotí TITLE, Lyrics, Style Prompt, požadavky briefu a připravenost vstupů pro finální cover.
+Tento rubric definuje, jak KRITIK v každém kole a v samostatném final gate hodnotí TITLE, Lyrics, Style Prompt, Avoid, požadavky briefu a připravenost vstupů pro finální cover.
 Každá kategorie obsahuje příklady pro dané kritérium, nikoli schválení celého textu. Při chybě KRITIK interně uvede odpovědnou roli, konkrétní řádky nebo pole a způsob opravy. Po GO se diagnostika nezobrazuje.
 
 Výsledek kontroly je jednoznačný:
@@ -99,6 +99,12 @@ Výsledek kontroly je jednoznačný:
 
 ---
 
+### Povinný Avoid / Negative Prompt
+
+**PASS:** Neprázdný stručný anglický seznam konkrétních hudebních výluk, který doplňuje Style Prompt bez rozporů a bez jmen/tagů umělců či producentů.
+
+**FAIL:** Avoid chybí, je prázdný, neanglický, obecný nebo odporuje požadovanému stylu. KRITIK vyžádá opravu od PROMPTER v každém kole i final gate; nesmí vydat neúplný export.
+
 ## 8. Originalita a vyhýbání se klišé (Originality)
 
 **PASS:** Neotřelé obrazy, překvapivé obraty.
@@ -130,8 +136,8 @@ Výsledek kontroly je jednoznačný:
 
 ## Použití v kole a ve final gate
 
-- Každé plné kolo obsahuje kontrolu KRITIK po aktualizaci Lyrics i Style Promptu.
+- Každé plné kolo obsahuje kontrolu KRITIK po aktualizaci Lyrics, Style Promptu i Avoid.
 - `FAIL` uvnitř kola se předá vlastnímu závěrečnému kroku KRITIK, který uloží kompatibilní opravy a nevyřešené chyby pro další kolo.
-- Po všech kolech KRITIK spustí samostatný final gate a znovu zkontroluje TITLE, Lyrics, Style Prompt a brief.
+- Po všech kolech KRITIK spustí samostatný final gate a znovu zkontroluje TITLE, Lyrics, Style Prompt, Avoid a brief.
 - Při finalním `FAIL` odpovědná role opraví celý dotčený artefakt a KRITIK kontrolu opakuje bez pevného limitu.
 - Příprava coveru nesmí být povolena, dokud final gate nevrátí `PASS`.

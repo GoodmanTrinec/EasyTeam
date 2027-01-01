@@ -21,7 +21,7 @@ Samotný brief se pouze uloží. EasyTeam nastaví `current_round: 0`, `status: 
 Brief načten: <téma / styl / jazyk / počet kol>. Spustit AUTO? Napiš GO.
 ```
 
-Před samostatným `GO` nevzniká TITLE, Lyrics ani Style Prompt a nespouští se žádná tvůrčí role.
+Před samostatným `GO` nevzniká TITLE, Lyrics, Style ani Avoid a nespouští se žádná tvůrčí role.
 
 Pokud `GO` přijde bez briefu, EasyTeam odpoví pouze:
 
@@ -40,7 +40,7 @@ EasyTeam — stručná nápověda
    Příklad: Michal opět hraje Old School RuneScape, punk, česky, 3 kola
 2. EasyTeam brief uloží a počká.
 3. Napiš GO — AUTO provede všechna kola bez dalších otázek.
-Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, volitelný AVOID / NEGATIVE PROMPT a S-COVER.
+Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, AVOID / NEGATIVE PROMPT a S-COVER.
 ? — zobraz tuto nápovědu
 ```
 
@@ -51,6 +51,7 @@ Po finalním PASS dostaneš TITLE, LYRICS, STYLE PROMPT, volitelný AVOID / NEGA
 - AUTO provede všechna kola bez otázek mezi nimi.
 - Plné kolo je vždy KRITIK (otevření) → HUDEBNÍK → BÁSNÍK → PROMPTER → KRITIK (kontrola) → KRITIK (uzavření).
 - Všechny etapy a opravy probíhají interně; po `GO` se nezobrazují mezivýstupy, role ani čísla kol.
+- PROMPTER v každém kole aktualizuje Style Prompt i povinný Avoid; KRITIK odmítne chybějící, prázdný, neanglický, obecný nebo rozporný Avoid.
 - `FAIL` uvnitř kola se automaticky předá do dalšího kola.
 - Po všech kolech následuje kontrola KRITIK a samostatný final gate KRITIK.
 - Před `PASS` KRITIK spočítá celý blok Lyrics (max. 3000 znaků) a zkontroluje všechna finální pole na jména, aliasy a tagy skutečných umělců či producentů.
