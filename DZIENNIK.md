@@ -316,3 +316,9 @@ Wersja **v1.1** jest stabilna. Wydanie GitHub `EasyTeam v1.1 - GO live acceptanc
 - Użytkownik zdecydował, że AVOID / NEGATIVE PROMPT jest obowiązkowy dla każdego wyniku, bez przełącznika ON/OFF. PROMPTER dobiera i aktualizuje spójne, angielskie wykluczenia w każdej rundzie; KRYTYK odrzuca brak, pustą sekcję lub wadliwy Avoid przed finalnym PASS.
 - Zaktualizowano oba prompty, aktywne role, workflow, dokumentację, rubrykę QA i scenariusz regresji 34. Uzupełniono eksport „Cena jednego świtu” o zaproponowaną sekcję Avoid; wcześniejszy test zachowano jako historyczny wynik.
 - Kontrola statyczna: 17/17 PASS, długości promptów CZ 7882 i EN 7904 znaków; nowego pełnego AUTO i odsłuchu w Suno nie wykonano.
+
+## 2027-01-01 — Publikacja EasyTeam v1.2
+
+- Opublikowano [EasyTeam v1.2](https://github.com/GoodmanTrinec/EasyTeam/releases/tag/v1.2) jako najnowsze wydanie GitHub. Tag wskazuje zweryfikowany commit `42da9986f9e219dcd58d6469da23ee12a2ade6b1`.
+- Powtórna kontrola statyczna instrukcji i eksportu: **17/17 PASS**. Wydanie dokumentuje działanie prompt-packa i test tekstowy; wygenerowanie i odsłuch nowego utworu w Suno nie zostały potwierdzone.
+- Lokalny pull z narzędzia nie powiódł się z powodu blokady zapisu `.git/FETCH_HEAD`; synchronizacja wymaga uruchomienia git pull przez użytkownika.
