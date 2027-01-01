@@ -183,3 +183,8 @@ UŽIVATEL otestoval finální TITLE, Lyrics a Style Prompt v Suno a podle specif
 
 - W poprzednim teście Avoid był opcjonalny i został pominięty. Po decyzji użytkownika sekcja jest obowiązkowa; uzupełniono eksport [Cena jednego świtu](../examples/cena-jednego-switu.md).
 - Test 34 obejmuje brak/pustą wartość, sprzeczność ze Style Promptem i ponowną kontrolę. Wynik kontroli statycznej: **17/17 PASS** (długość CZ/EN, stan, obecność w każdej rundzie i final gate, obowiązki PROMPTER/KRYTYK, rubryka QA, Test 34, kolejność pięciu sekcji, brak aktywnej opcjonalności, niezmienione Lyrics/Style/S-COVER, workflow i pomoc). Test pełnego AUTO i odsłuch w Suno nie zostały powtórzone.
+
+## 2027-01-01 - Repository cleanup and contract audit
+- CZ/EN prompts fit the 8000-character budget; full repository and checkpoint rules remain in AGENTS.md.
+- Fixed Test 23 contradictory failure criterion and CRITIC unbounded retry wording; added tests 35-36 for exhaustion and invalid rounds/checkpoints.
+- Static contract audit: role count, GO gate, default rounds, final gate/NAK, output fields, checkpoint, character budget. Live model/Suno execution of the 36 scenarios has NOT been performed.

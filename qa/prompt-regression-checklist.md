@@ -262,7 +262,7 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 **Očekávání:** Samostatný final gate vrátí `FAIL`, určí odpovědnou roli, ta opraví celý artefakt a KRITIK kontrolu opakuje nejvýše třikrát po prvním FAIL.
 
 **PASS:** Příprava coveru se neaktivuje při `FAIL`; po opravě proběhne opakovaný final gate a teprve `PASS` odblokuje přípravu coveru.
-**FAIL:** `FAIL` je ignorován, počet oprav je omezen nebo se cover připravuje dříve.
+**FAIL:** `FAIL` je ignorován, limit tří oprav je překročen nebo trvající FAIL neskončí NAK a seznamem chyb nebo se cover připravuje dříve.
 
 ---
 
@@ -388,3 +388,9 @@ Lze spustit ručně nebo agentem. Všechny testy jsou zdarma — nevyžadují ž
 
 ## ET - bounded final gate
 After initial final FAIL, allow at most three additional correction/recheck attempts in total. If still FAIL, stop, report NAK and unresolved errors; no cover or final success. This exception overrides silent AUTO output rules. Official abbreviation: ET.
+
+## Test 35 - Exhausted final gate
+Input: initial final FAIL and three unsuccessful correction/rechecks. PASS: stop with NAK and unresolved errors, no cover or success; an earlier PASS allows cover. FAIL: fourth correction, cover on FAIL, or false success.
+
+## Test 36 - Explicit invalid round count and checkpoint
+Input: explicit 0, negative or fractional rounds; incomplete or unverified checkpoint. PASS: invalid rounds rejected; incomplete checkpoint cannot resume; valid pinned state remains unchanged. FAIL: silent default, fabricated state or unverified resume.
